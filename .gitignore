@@ -1,0 +1,29 @@
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Environment variables
+.env
+
+# Django local files
+db_backup_before_cleanup.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local database
+db.sqlite3
+
+media/

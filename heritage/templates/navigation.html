@@ -1,0 +1,233 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Heritage.</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #F4EFE6;
+        }
+
+        /* =========================
+           HERITAGE PUBLIC NAVIGATION
+        ========================= */
+
+        .public-nav {
+            width: 100%;
+            background: #24211D;
+            color: #FAF8F3;
+            padding: 0 7%;
+            min-height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid rgba(200,149,98,0.25);
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* Logo */
+
+        .public-logo {
+            text-decoration: none;
+            color: #FAF8F3;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+
+            flex-shrink: 0;
+        }
+
+        .public-logo span {
+            color: #C89562;
+        }
+
+        .public-logo small {
+            display: block;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8px;
+            font-weight: 500;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            color: #C89562;
+            margin-top: 2px;
+        }
+
+        /* Links */
+
+        .public-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .public-links li {
+            margin: 0;
+            padding: 0;
+        }
+
+        .public-links a {
+            color: #D8D1C8;
+            text-decoration: none;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            letter-spacing: .3px;
+
+            transition: color .25s ease;
+            white-space: nowrap;
+        }
+
+        .public-links a:hover {
+            color: #C89562;
+        }
+
+        /* Contact */
+
+       .contact-link{
+            border:none;
+            padding:0;
+            border-radius:0;
+        }
+
+        .contact-link:hover{
+            border:none;
+        }
+
+        /* Login */
+
+        .login-link {
+            color: #FAF8F3 !important;
+        }
+
+        /* Signup */
+
+        .signup-link {
+            color: #FAF8F3 !important;
+            background: #A9683F;
+            padding: 10px 18px;
+            border-radius: 30px;
+        }
+
+        .signup-link:hover {
+            background: #895333;
+            color: #FAF8F3 !important;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        .public-mobile-menu {
+            display: none;
+            color: #FAF8F3;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+
+        @media (max-width: 900px) {
+
+            .public-links {
+                gap: 18px;
+            }
+
+            .public-links a {
+                font-size: 12px;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .public-nav {
+                padding: 0 5%;
+            }
+
+            .public-links {
+                display: none;
+            }
+
+            .public-mobile-menu {
+                display: block;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="public-nav">
+
+    <a href="{% url 'index' %}" class="public-logo">
+        Heritage<span>.</span>
+        <small>India’s living heritage</small>
+    </a>
+
+    <ul class="public-links">
+
+        <li>
+            <a href="{% url 'index' %}">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'index' %}#about">
+                About Us
+            </a>
+        </li>
+
+        {% if request.resolver_match.url_name != 'contact_us' %}
+        <li>
+            <a href="{% url 'contact_us' %}" class="contact-link">Contact Us</a>
+        </li>
+        {% endif %}
+
+        <li>
+            <a href="{% url 'login' %}" class="login-link">
+                Login
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'signup' %}" class="signup-link">
+                Sign Up
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="public-mobile-menu">
+        ☰
+    </div>
+
+</nav>
+
+</body>
+</html>

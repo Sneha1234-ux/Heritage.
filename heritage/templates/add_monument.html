@@ -1,0 +1,379 @@
+{% include 'admin_navigation.html' %}
+
+<style>
+body{
+    margin:0;
+    background:#F4EFE6;
+    color:#29251F;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.add-section{
+    max-width:1100px;
+    margin:55px auto 70px;
+    padding:0 25px;
+}
+
+.add-layout{
+    display:flex;
+    align-items:center;
+    gap:55px;
+}
+
+/* FORM CARD */
+.form-card{
+    width:58%;
+    background:#FAF8F3;
+    padding:38px 42px;
+    border-radius:18px;
+    box-shadow:0 12px 35px rgba(36,33,29,.09);
+    border:1px solid #DED6CB;
+    box-sizing:border-box;
+}
+
+.form-card h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:30px;
+    font-weight:500;
+}
+
+.form-card .intro{
+    color:#756D63;
+    font-size:13px;
+    margin:8px 0 25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+}
+
+.field.full{
+    grid-column:1 / -1;
+}
+
+.field label{
+    font-size:11px;
+    font-weight:600;
+    color:#5E574F;
+    margin-bottom:6px;
+}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    box-sizing:border-box;
+    padding:10px 11px;
+    border:1px solid #D8D0C5;
+    border-radius:7px;
+    background:white;
+    font-size:13px;
+    color:#29251F;
+    outline:none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+    border-color:#A9683F;
+}
+
+.field textarea{
+    height:72px;
+    resize:none;
+}
+
+.add-btn{
+    margin-top:22px;
+    padding:11px 25px;
+    border:none;
+    border-radius:25px;
+    background:#A9683F;
+    color:white;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:#895333;
+}
+
+
+/* DECORATIVE IMAGE */
+.image-area{
+    width:42%;
+    height:500px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.image-shape{
+    width:330px;
+    height:430px;
+    overflow:hidden;
+
+    border-radius:
+        48% 52% 45% 55%
+        /
+        42% 40% 60% 58%;
+
+    transform:rotate(2deg);
+
+    box-shadow:
+        0 18px 40px rgba(36,33,29,.18);
+
+    border:8px solid #FAF8F3;
+}
+
+.image-shape img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:rotate(-2deg) scale(1.05);
+}
+
+
+/* DECORATIVE FRAME */
+.image-area:before{
+    content:"";
+    position:absolute;
+    width:330px;
+    height:430px;
+    border:1px solid #C89562;
+    border-radius:
+        48% 52% 45% 55%
+        /
+        42% 40% 60% 58%;
+    transform:rotate(-5deg);
+    z-index:-1;
+}
+
+.image-label{
+    position:absolute;
+    bottom:45px;
+    left:25px;
+    background:#24211D;
+    color:#FAF8F3;
+    padding:13px 20px;
+    border-radius:30px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:14px;
+}
+
+.image-label span{
+    color:#C89562;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+
+    .add-layout{
+        flex-direction:column;
+        gap:35px;
+    }
+
+    .form-card,
+    .image-area{
+        width:100%;
+    }
+
+    .image-area{
+        height:430px;
+    }
+}
+
+@media(max-width:550px){
+
+    .form-card{
+        padding:28px 22px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .field.full{
+        grid-column:auto;
+    }
+
+    .image-shape,
+    .image-area:before{
+        width:280px;
+        height:370px;
+    }
+}
+</style>
+
+
+<div class="add-section">
+
+    <div class="add-layout">
+
+        <!-- FORM CARD -->
+        <div class="form-card">
+
+            <h1>Add Monument</h1>
+
+            <p class="intro">
+                Add a new heritage destination to your collection.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Monument Name</label>
+                        <input type="text" name="pname" required>
+                    </div>
+
+                    <div class="field">
+                        <label>State</label>
+                        <input type="text" name="pstate" required>
+                    </div>
+
+                    <div class="field">
+                        <label>City</label>
+                        <input type="text" name="pcity" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Entry Price</label>
+                        <input type="number" name="tprice" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Status</label>
+                        <select name="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Monument Image</label>
+                        <input type="file" name="image" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Activities</label>
+                        <textarea
+                            name="activity"
+                            placeholder="Things visitors can explore or experience"></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label>History</label>
+                        <textarea
+                            name="phistory"
+                            placeholder="Brief historical information"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    Add Monument
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- DECORATIVE IMAGE -->
+        <div class="image-area">
+
+            {% load static %}
+
+            <div class="image-shape">
+                <img src="{% static 'images/b2.jpg' %}" alt="Heritage monument">
+            </div>
+
+            <div class="image-label">
+                <span>Heritage.</span> India’s living heritage
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% if error == "name_empty" %}
+<script>
+    alert("Please enter the monument name.");
+</script>
+{% endif %}
+
+{% if error == "state_empty" %}
+<script>
+    alert("Please enter the state.");
+</script>
+{% endif %}
+
+{% if error == "city_empty" %}
+<script>
+    alert("Please enter the city.");
+</script>
+{% endif %}
+
+{% if error == "price_empty" %}
+<script>
+    alert("Please enter the ticket price.");
+</script>
+{% endif %}
+
+{% if error == "price_invalid" %}
+<script>
+    alert("Please enter a valid ticket price.");
+</script>
+{% endif %}
+
+{% if error == "image_empty" %}
+<script>
+    alert("Please select a monument image.");
+</script>
+{% endif %}
+
+{% if error == "activity_empty" %}
+<script>
+    alert("Please enter the activities.");
+</script>
+{% endif %}
+
+{% if error == "history_empty" %}
+<script>
+    alert("Please enter the monument history.");
+</script>
+{% endif %}
+
+{% if error == "no" %}
+<script>
+    alert("Monument added successfully.");
+    window.location.href = "{% url 'view_monuments_admin' %}";
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert("Something went wrong. Please try again.");
+</script>
+{% endif %}
+
+
+{% include 'footer.html' %}

@@ -1,0 +1,713 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ data.p_name }} | Heritage.</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F4EFE6;
+            color: #29251F;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .detail-hero {
+            background: #24211D;
+            color: #FAF8F3;
+            padding: 55px 7% 65px;
+        }
+
+        .hero-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .detail-location {
+            color: #C89562;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .detail-hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(52px, 6.5vw, 88px);
+            font-weight: 400;
+            line-height: 0.98;
+            max-width: 700px;
+        }
+
+        .detail-hero h1 em {
+            color: #C89562;
+            font-style: italic;
+        }
+
+        .detail-intro {
+            max-width: 520px;
+            margin-top: 28px;
+            color: #CFC8BE;
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        .hero-number {
+            margin-top: 40px;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+
+            color: #756C61;
+        }
+
+        .hero-number span {
+            color: #C89562;
+        }
+
+
+        /* HERO IMAGE */
+
+        .hero-image-wrap {
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(20,18,15,0.02),
+                    rgba(20,18,15,0.25)
+                );
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+
+            transition: transform 0.7s ease;
+        }
+
+        .hero-image-wrap:hover .hero-image {
+            transform: scale(1.025);
+        }
+
+
+        /* =========================
+           MAIN DETAIL
+        ========================= */
+
+        .detail-section {
+            padding: 100px 7% 110px;
+        }
+
+        .detail-layout {
+            max-width: 1400px;
+            margin: 0 auto;
+
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 80px;
+
+            align-items: start;
+        }
+
+
+        /* LEFT STORY */
+
+        .section-label {
+            color: #A9683F;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .detail-info h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(38px, 4vw, 52px);
+            font-weight: 400;
+            line-height: 1.08;
+
+            max-width: 650px;
+            margin-bottom: 28px;
+        }
+
+        .detail-info h2 em {
+            color: #A9683F;
+            font-style: italic;
+        }
+
+        .history {
+            color: #665F57;
+            font-size: 15px;
+            line-height: 2;
+
+            max-width: 720px;
+        }
+
+
+        /* =========================
+           FACTS PANEL
+        ========================= */
+
+        .facts-panel {
+            border-top: 1px solid #DCD4C9;
+        }
+
+        .fact {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+
+            gap: 25px;
+
+            padding: 20px 0;
+
+            border-bottom: 1px solid #DCD4C9;
+        }
+
+        .fact-label {
+            color: #756C61;
+
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+        }
+
+        .fact-value {
+            color: #29251F;
+
+            font-size: 14px;
+            line-height: 1.6;
+
+            text-align: right;
+        }
+
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+            margin-top: 32px;
+
+            display: flex;
+            gap: 12px;
+        }
+
+        .back-btn,
+        .visit-btn {
+            padding: 14px 22px;
+
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+
+            text-align: center;
+
+            transition: all 0.25s ease;
+        }
+
+        .back-btn {
+            border: 1px solid #B8AEA2;
+            color: #514A42;
+        }
+
+        .back-btn:hover {
+            border-color: #A9683F;
+            color: #A9683F;
+        }
+
+        .visit-btn {
+            background: #A9683F;
+            color: #FAF8F3;
+        }
+
+        .visit-btn:hover {
+            background: #895333;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           STORY SECTION
+        ========================= */
+
+        .story-section {
+            background: #24211D;
+            color: #FAF8F3;
+
+            padding: 95px 7%;
+        }
+
+        .story-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 90px;
+        }
+
+        .story-title {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: clamp(38px, 4vw, 54px);
+            font-weight: 400;
+
+            line-height: 1.08;
+
+            max-width: 550px;
+        }
+
+        .story-title em {
+            color: #C89562;
+            font-style: italic;
+        }
+
+        .story-text {
+            color: #CFC8BE;
+
+            font-size: 16px;
+            line-height: 2;
+
+            max-width: 700px;
+        }
+
+
+        /* =========================
+           FINAL CTA
+        ========================= */
+
+        .final-section {
+            padding: 100px 7%;
+
+            text-align: center;
+
+            background: #F4EFE6;
+        }
+
+        .final-section .section-label {
+            margin-bottom: 16px;
+        }
+
+        .final-section h2 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 400;
+
+            line-height: 1.05;
+
+            max-width: 750px;
+
+            margin: 0 auto 30px;
+        }
+
+        .final-section h2 em {
+            color: #A9683F;
+            font-style: italic;
+        }
+
+        .final-btn {
+            display: inline-block;
+
+            padding: 15px 28px;
+
+            background: #A9683F;
+            color: #FAF8F3;
+
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+
+            transition: all 0.25s ease;
+        }
+
+        .final-btn:hover {
+            background: #895333;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero-image-wrap {
+                height: 450px;
+            }
+
+            .detail-layout {
+                grid-template-columns: 1fr;
+                gap: 65px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .detail-hero {
+                padding: 50px 6% 60px;
+            }
+
+            .detail-hero h1 {
+                font-size: 50px;
+            }
+
+            .hero-image-wrap {
+                height: 330px;
+            }
+
+            .detail-section {
+                padding: 65px 6% 75px;
+            }
+
+            .detail-info h2 {
+                font-size: 36px;
+            }
+
+            .fact {
+                grid-template-columns: 90px 1fr;
+                gap: 15px;
+            }
+
+            .fact-value {
+                font-size: 13px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .back-btn,
+            .visit-btn {
+                width: 100%;
+            }
+
+            .story-section {
+                padding: 70px 6%;
+            }
+
+            .final-section {
+                padding: 70px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+{% if request.user.is_authenticated %}
+    {% include 'user_navigation.html' %}
+{% else %}
+    {% include 'navigation.html' %}
+{% endif %}
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="detail-hero">
+
+    <div class="hero-grid">
+
+
+        <div>
+
+            <div class="detail-location">
+                {{ data.p_city }}, {{ data.p_state }}
+            </div>
+
+            <h1>
+                {{ data.p_name }}
+            </h1>
+
+            <p class="detail-intro">
+                Discover the history, architecture and stories
+                behind this remarkable destination.
+            </p>
+
+            <div class="hero-number">
+                Heritage destination <span>—</span> {{ data.p_city }}
+            </div>
+
+        </div>
+
+
+        <div class="hero-image-wrap">
+
+            {% if data.image %}
+
+                <img
+                    src="{{ data.image.url }}"
+                    alt="{{ data.p_name }}"
+                    class="hero-image"
+                >
+
+            {% else %}
+
+                <img
+                    src="{% static 'images/b1.jpg' %}"
+                    alt="{{ data.p_name }}"
+                    class="hero-image"
+                >
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT + FACTS
+========================= -->
+
+<section class="detail-section">
+
+    <div class="detail-layout">
+
+
+        <!-- STORY -->
+
+        <div class="detail-info">
+
+            <div class="section-label">
+                About the destination
+            </div>
+
+            <h2>
+                A place shaped by
+                <em>history.</em>
+            </h2>
+
+            <p class="history">
+                {{ data.history }}
+            </p>
+
+        </div>
+
+
+        <!-- FACTS -->
+
+        <div>
+
+            <div class="facts-panel">
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        Location
+                    </span>
+
+                    <span class="fact-value">
+                        {{ data.p_city }}, {{ data.p_state }}
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        Activities
+                    </span>
+
+                    <span class="fact-value">
+                        {{ data.activity }}
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        Entry
+                    </span>
+
+                    <span class="fact-value">
+                        ₹{{ data.t_price }} / person
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        Status
+                    </span>
+
+                    <span class="fact-value">
+                        {{ data.status }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="actions">
+
+                <a
+                    href="{% url 'view_monuments_user' %}"
+                    class="back-btn"
+                >
+                    ← Back to monuments
+                </a>
+
+
+                {% if data.status == "Available" %}
+
+                <a
+                    href="{% url 'book_monument' data.id %}"
+                    class="visit-btn"
+                >
+                    Plan a Visit →
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     STORY
+========================= -->
+
+<section class="story-section">
+
+    <div class="story-grid">
+
+
+        <div>
+
+            <div class="section-label">
+                The story
+            </div>
+
+            <h2 class="story-title">
+                More than a place,
+                <em>a piece of time.</em>
+            </h2>
+
+        </div>
+
+
+        <div>
+
+            <p class="story-text">
+                Every monument carries traces of the people,
+                cultures and craftsmanship that came before us.
+                Look beyond the structure itself and discover
+                the stories, traditions and moments that gave
+                this destination its meaning.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL CTA
+========================= -->
+
+<section class="final-section">
+
+    <div class="section-label">
+        Continue exploring
+    </div>
+
+    <h2>
+        There is always another
+        <em>story to discover.</em>
+    </h2>
+
+    <a
+        href="{% url 'view_monuments_user' %}"
+        class="final-btn"
+    >
+        Explore More Monuments →
+    </a>
+
+</section>
+
+
+{% include 'footer.html' %}
+
+
+</body>
+</html>

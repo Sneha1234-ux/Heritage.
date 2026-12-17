@@ -1,0 +1,489 @@
+<style>
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .heritage-nav {
+        width: 100%;
+        height: 76px;
+
+        background: #24211D;
+        color: #FAF8F3;
+
+        padding: 0 7%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        position: relative;
+        z-index: 1000;
+
+        border-bottom: 1px solid rgba(200,149,98,.25);
+    }
+
+
+    /* =========================
+       LOGO
+    ========================= */
+
+    .heritage-logo {
+        font-family: Georgia, "Times New Roman", serif;
+
+        font-size: 27px;
+        font-weight: 500;
+
+        color: #FAF8F3;
+
+        letter-spacing: -.5px;
+
+        text-decoration: none;
+    }
+
+    .heritage-logo:hover {
+        color: #FAF8F3;
+    }
+
+    .heritage-logo span {
+        color: #C89562;
+    }
+
+    .heritage-logo small {
+        display: block;
+
+        font-family: Arial, Helvetica, sans-serif;
+
+        font-size: 8px;
+        font-weight: 500;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+
+        color: #C89562;
+
+        margin-top: 2px;
+    }
+
+
+    /* =========================
+       NAV LINKS
+    ========================= */
+
+    .heritage-links {
+        display: flex;
+        align-items: center;
+
+        gap: 32px;
+
+        list-style: none;
+
+        margin: 0;
+        padding: 0;
+    }
+
+    .heritage-links li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .heritage-links a {
+        color: #D8D1C8;
+
+        text-decoration: none;
+
+        font-size: 13px;
+
+        letter-spacing: .3px;
+
+        transition: .25s ease;
+    }
+
+    .heritage-links a:hover {
+        color: #C89562;
+    }
+
+
+    /* =========================
+       PROFILE MENU
+    ========================= */
+
+    .profile-menu {
+        position: relative;
+    }
+
+
+    /* Profile picture button */
+
+    .profile-button {
+        width: 44px;
+        height: 44px;
+
+        border-radius: 50%;
+
+        overflow: hidden;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #302C27;
+
+        border: 2px solid #C89562;
+
+        cursor: pointer;
+
+        transition: .25s ease;
+
+        list-style: none;
+    }
+
+    .profile-button::-webkit-details-marker {
+        display: none;
+    }
+
+    .profile-button:hover {
+        transform: scale(1.06);
+        border-color: #FAF8F3;
+    }
+
+
+    /* Profile image */
+
+    .profile-button img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        display: block;
+    }
+
+
+    /* If image is not available */
+
+    .profile-letter {
+        font-family: Georgia, "Times New Roman", serif;
+
+        font-size: 19px;
+
+        color: #C89562;
+
+        text-transform: uppercase;
+    }
+
+
+    /* Small arrow */
+
+    .profile-arrow {
+        position: absolute;
+
+        right: -5px;
+        bottom: -2px;
+
+        width: 15px;
+        height: 15px;
+
+        border-radius: 50%;
+
+        background: #A9683F;
+
+        color: white;
+
+        font-size: 9px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 2px solid #24211D;
+
+        pointer-events: none;
+    }
+
+
+    /* =========================
+       DROPDOWN
+    ========================= */
+
+    .profile-dropdown {
+        position: absolute;
+
+        top: 58px;
+        right: 0;
+
+        width: 190px;
+
+        background: #FAF8F3;
+
+        border: 1px solid #D8D0C5;
+
+        box-shadow: 0 15px 35px rgba(0,0,0,.18);
+
+        padding: 8px;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-8px);
+
+        transition: .2s ease;
+    }
+
+
+    /* Open dropdown */
+
+    .profile-menu[open] .profile-dropdown {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+
+    .profile-dropdown-title {
+        padding: 10px 12px 8px;
+
+        font-family: Georgia, "Times New Roman", serif;
+
+        font-size: 15px;
+
+        color: #29251F;
+
+        border-bottom: 1px solid #E3DCD3;
+
+        margin-bottom: 5px;
+    }
+
+
+    .profile-dropdown a {
+        display: block;
+
+        padding: 11px 12px;
+
+        color: #514A42;
+
+        font-size: 12px;
+
+        text-decoration: none;
+
+        border-radius: 3px;
+
+        transition: .2s ease;
+    }
+
+    .profile-dropdown a:hover {
+        background: #F0E9DF;
+        color: #A9683F;
+    }
+
+
+    /* Logout */
+
+    .profile-dropdown .dropdown-logout {
+        color: #A9683F;
+    }
+
+    .profile-dropdown .dropdown-logout:hover {
+        background: #F5E7DE;
+        color: #895333;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    .mobile-menu {
+        display: none;
+
+        color: #FAF8F3;
+
+        font-size: 24px;
+
+        cursor: pointer;
+    }
+
+
+    @media (max-width: 850px) {
+
+        .heritage-nav {
+            padding: 0 6%;
+        }
+
+        .heritage-links {
+            gap: 20px;
+        }
+
+        .heritage-links a {
+            font-size: 12px;
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .heritage-nav {
+            height: 68px;
+        }
+
+        .heritage-links {
+            display: none;
+        }
+
+        .mobile-menu {
+            display: block;
+        }
+
+    }
+
+</style>
+
+
+<nav class="heritage-nav">
+
+
+    <!-- =========================
+         HERITAGE LOGO
+    ========================= -->
+
+    <a
+        href="{% url 'user_home' %}"
+        class="heritage-logo"
+    >
+
+        Heritage<span>.</span>
+
+        <small>
+            India’s living heritage
+        </small>
+
+    </a>
+
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <ul class="heritage-links">
+
+
+        <!-- HOME -->
+
+        <li>
+            <a href="{% url 'user_home' %}">
+                Home
+            </a>
+        </li>
+
+
+        <!-- EXPLORE -->
+
+        <li>
+            <a href="{% url 'view_monuments_user' %}">
+                Explore
+            </a>
+        </li>
+
+
+        <!-- MY BOOKINGS -->
+
+        <li>
+            <a href="{% url 'user_booking' %}">
+                My Bookings
+            </a>
+        </li>
+
+
+        <!-- =========================
+             PROFILE - LAST
+        ========================= -->
+
+        <li>
+
+            <details class="profile-menu">
+
+
+                <!-- PROFILE IMAGE -->
+
+                <summary class="profile-button">
+
+                    {% if data2.image %}
+
+                        <img
+                            src="{{ data2.image.url }}"
+                            alt="Profile Picture"
+                        >
+
+                    {% else %}
+
+                        <span class="profile-letter">
+                            {{ request.user.first_name|first|default:request.user.username|first }}
+                        </span>
+
+                    {% endif %}
+
+
+                    <span class="profile-arrow">
+                        ▾
+                    </span>
+
+                </summary>
+
+
+
+                <!-- =========================
+                     PROFILE DROPDOWN
+                ========================= -->
+
+                <div class="profile-dropdown">
+
+
+                    <div class="profile-dropdown-title">
+
+                        My Account
+
+                    </div>
+
+
+                    <!-- EDIT PROFILE -->
+
+                    <a href="{% url 'edit_profile' %}">
+
+                        Edit Profile
+
+                    </a>
+
+
+                    <!-- LOGOUT -->
+
+                    <a
+                        href="{% url 'logout' %}"
+                        class="dropdown-logout"
+                    >
+
+                        Logout
+
+                    </a>
+
+
+                </div>
+
+            </details>
+
+        </li>
+
+    </ul>
+
+
+
+    <!-- MOBILE -->
+
+    <div class="mobile-menu">
+        ☰
+    </div>
+
+</nav>

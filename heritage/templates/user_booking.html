@@ -1,0 +1,798 @@
+{% include 'user_navigation.html' %}
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #F4EFE6;
+        color: #29251F;
+        font-family: Arial, sans-serif;
+    }
+
+
+    /* =========================
+       PAGE
+    ========================= */
+
+    .booking-page {
+        min-height: 70vh;
+        padding: 75px 7% 100px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .booking-page::before {
+        content: "HERITAGE";
+        position: absolute;
+        right: -60px;
+        top: 90px;
+        font-family: Georgia, serif;
+        font-size: 150px;
+        color: rgba(36, 33, 29, 0.035);
+        letter-spacing: 8px;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+
+    /* =========================
+       INTRO
+    ========================= */
+
+    .booking-intro {
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 45px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .eyebrow {
+        color: #A9683F;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .booking-intro h1 {
+        margin: 0;
+        font-family: Georgia, serif;
+        font-size: 58px;
+        line-height: .95;
+        font-weight: 400;
+        color: #24211D;
+    }
+
+    .booking-intro p {
+        max-width: 410px;
+        margin: 15px 0 0;
+        color: #746C62;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .journey-label {
+        padding: 13px 20px;
+        border: 1px solid #CFC4B5;
+        color: #5E554C;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        background: rgba(250,248,243,.7);
+        white-space: nowrap;
+    }
+
+
+    /* =========================
+       BOOKING CONTAINER
+    ========================= */
+
+    .booking-container {
+        max-width: 1150px;
+        margin: auto;
+        position: relative;
+        z-index: 2;
+    }
+
+
+    /* =========================
+       BOOKING CARD
+    ========================= */
+
+    .booking-card {
+    background: #FAF8F3;
+    border: 1px solid #D8CEC0;
+    box-shadow:
+        0 20px 50px rgba(36,33,29,.07),
+        0 3px 10px rgba(36,33,29,.03);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    padding: 22px;
+    gap: 25px;
+    }
+
+    .booking-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: #A9683F;
+        z-index: 3;
+    }
+
+
+    /* =========================
+       MONUMENT IMAGE
+    ========================= */
+
+    .booking-image {
+    width: 230px;
+    min-width: 230px;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+    background: #E5DED3;
+    }
+
+    .booking-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+    }
+
+    .booking-card:hover .booking-image img {
+        transform: scale(1.04);
+    }
+
+    .booking-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(25,21,18,.18),
+            transparent 45%
+        );
+        pointer-events: none;
+    }
+
+
+    /* =========================
+       BOOKING CONTENT
+    ========================= */
+
+    .booking-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    }
+
+
+    /* =========================
+       CARD TOP
+    ========================= */
+
+    .booking-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 5px 22px;
+        border-bottom: 1px solid #E2DBD1;
+        min-height: 110px;
+    }
+
+    .booking-top-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .booking-symbol {
+        width: 45px;
+        height: 45px;
+        border: 1px solid #CBBEAE;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+        background: #F8F3EB;
+    }
+
+    .booking-reference {
+        font-size: 10px;
+        color: #8A8177;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .booking-title {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        color: #24211D;
+    }
+
+    .booking-location {
+        margin-top: 6px;
+        font-size: 11px;
+        color: #8A8177;
+    }
+
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    .booking-status {
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .pending {
+        background: #F2E6C9;
+        color: #89672C;
+    }
+
+    .confirmed {
+        background: #DCE9DD;
+        color: #46644B;
+    }
+
+    .cancelled {
+        background: #F0D9D5;
+        color: #994B42;
+    }
+
+
+    /* =========================
+       DETAILS GRID
+    ========================= */
+
+    .booking-details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 22px 5px;
+        gap: 0;
+    }
+
+    .detail {
+        padding: 5px 25px;
+        border-right: 1px solid #E3DCD3;
+    }
+
+    .detail:first-child {
+        padding-left: 0;
+    }
+
+    .detail:last-child {
+        border-right: none;
+    }
+
+    .detail-label {
+        color: #91877B;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .detail-value {
+        color: #29251F;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .detail-value.big {
+        font-family: Georgia, serif;
+        font-size: 25px;
+        color: #A9683F;
+    }
+
+
+    /* =========================
+       CARD BOTTOM
+    ========================= */
+
+    .booking-bottom {
+        background: #F2EDE5;
+        border-top: 1px solid #E0D8CD;
+        padding: 18px 5px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .traveller {
+        color: #746C62;
+        font-size: 12px;
+    }
+
+    .traveller strong {
+        color: #29251F;
+    }
+
+    .cancel-btn {
+        display: inline-block;
+        padding: 10px 18px;
+        border: 1px solid #BEB3A5;
+        color: #5B5147;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: .5px;
+        transition: .25s ease;
+        background: transparent;
+    }
+
+    .cancel-btn:hover {
+        background: #24211D;
+        border-color: #24211D;
+        color: #F4EFE6;
+    }
+
+    .cancelled-btn {
+        color: #9A5A50;
+        font-size: 11px;
+        letter-spacing: .5px;
+    }
+
+
+    /* =========================
+       EMPTY STATE
+    ========================= */
+
+    .empty-state {
+        max-width: 1150px;
+        margin: auto;
+        background: #FAF8F3;
+        border: 1px solid #D8CEC0;
+        padding: 100px 30px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(36,33,29,.06);
+    }
+
+    .empty-symbol {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h2 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        font-weight: 400;
+        margin: 0 0 12px;
+    }
+
+    .empty-state p {
+        color: #746C62;
+        margin-bottom: 28px;
+    }
+
+    .explore-btn {
+        display: inline-block;
+        padding: 13px 24px;
+        background: #A9683F;
+        color: white;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: .25s ease;
+    }
+
+    .explore-btn:hover {
+        background: #895333;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+        .booking-card {
+            display: block;
+        }
+
+        .booking-image {
+            width: 253px;
+            min-width: 0;
+            height: 190px;
+        }
+
+        .booking-content {
+            width: 100%;
+        }
+    }
+
+
+    @media (max-width: 800px) {
+
+        .booking-page {
+            padding: 55px 20px 70px;
+        }
+
+        .booking-intro {
+            display: block;
+        }
+
+        .booking-intro h1 {
+            font-size: 45px;
+        }
+
+        .journey-label {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .booking-top {
+            padding: 25px 25px;
+        }
+
+        .booking-details {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .detail {
+            border-right: none;
+            padding: 0;
+        }
+
+        .booking-bottom {
+            display: block;
+        }
+
+        .cancel-btn {
+            margin-top: 15px;
+        }
+    }
+
+
+    @media (max-width: 550px) {
+
+        .booking-intro h1 {
+            font-size: 38px;
+        }
+
+        .booking-page::before {
+            font-size: 80px;
+            right: -30px;
+        }
+
+        .booking-top {
+            display: block;
+        }
+
+        .booking-top-left {
+            margin-bottom: 18px;
+        }
+
+        .booking-status {
+            display: inline-block;
+        }
+
+        .booking-details {
+            grid-template-columns: 1fr;
+            gap: 22px;
+            padding: 28px 25px;
+        }
+
+        .detail {
+            border-bottom: 1px solid #E3DCD3;
+            padding-bottom: 18px;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .booking-bottom {
+            padding: 20px 25px;
+        }
+    }
+
+</style>
+
+
+<div class="booking-page">
+
+    <!-- =========================
+         INTRO
+    ========================= -->
+
+    <div class="booking-intro">
+
+        <div>
+
+            <div class="eyebrow">
+                Your journey
+            </div>
+
+            <h1>
+                My Bookings
+            </h1>
+
+            <p>
+                Every monument you plan to visit,
+                kept together in one place.
+            </p>
+
+        </div>
+
+        <div class="journey-label">
+            Your travel history
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         BOOKINGS
+    ========================= -->
+
+    {% if data %}
+
+    <div class="booking-container">
+
+        {% for i in data %}
+
+            {% if i.email == user.username %}
+
+            <div class="booking-card">
+
+
+                <!-- =========================
+                     MONUMENT IMAGE
+                ========================= -->
+
+                {% if i.monument and i.monument.image %}
+
+                    <div class="booking-image">
+
+                        <img
+                            src="{{ i.monument.image.url }}"
+                            alt="{{ i.monument.p_name|default:'Heritage Monument' }}"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- =========================
+                     CONTENT
+                ========================= -->
+
+                <div class="booking-content">
+
+
+                    <!-- TOP -->
+
+                    <div class="booking-top">
+
+                        <div class="booking-top-left">
+
+
+                            <div>
+
+                                <div class="booking-reference">
+                                    Heritage Visit
+                                </div>
+
+                                <div class="booking-title">
+                                    {{ i.monument.p_name|default:"Heritage Visit" }}
+                                </div>
+
+                                <div class="booking-location">
+
+                                    {{ i.monument.p_city|default:"India" }}
+
+                                    {% if i.monument.p_state %}
+                                        , {{ i.monument.p_state }}
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        {% if i.status == "Pending" %}
+
+                            <span class="booking-status pending">
+                                Pending
+                            </span>
+
+                        {% elif i.status == "Confirm" %}
+
+                            <span class="booking-status confirmed">
+                                Confirmed
+                            </span>
+
+                        {% elif i.status == "Canceled" %}
+
+                            <span class="booking-status cancelled">
+                                Cancelled
+                            </span>
+
+                        {% else %}
+
+                            <span class="booking-status pending">
+                                {{ i.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- =========================
+                         DETAILS
+                    ========================= -->
+
+                    <div class="booking-details">
+
+
+                        <!-- VISIT DATE -->
+
+                        <div class="detail">
+
+                            <div class="detail-label">
+                                Visit date
+                            </div>
+
+                            <div class="detail-value">
+                                {{ i.booking_date|default:"Not specified" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- TICKETS -->
+
+                        <div class="detail">
+
+                            <div class="detail-label">
+                                Tickets
+                            </div>
+
+                            <div class="detail-value">
+                                {{ i.gender|default:"1" }} Person
+                            </div>
+
+                        </div>
+
+
+                        <!-- TOTAL -->
+
+                        <div class="detail">
+
+                            <div class="detail-label">
+                                Total
+                            </div>
+
+                            <div class="detail-value big">
+                                ₹{{ i.price }}
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- =========================
+                         BOTTOM
+                    ========================= -->
+
+                    <div class="booking-bottom">
+
+                        <div class="traveller">
+
+                            Booked for
+                            <strong>
+                                {{ i.email }}
+                            </strong>
+
+                        </div>
+
+
+                        {% if i.status != "Canceled" %}
+
+                            <a
+                                href="{% url 'cancel_booking' i.id %}"
+                                onclick="return confirm('Are you sure you want to cancel this booking?')"
+                                class="cancel-btn"
+                            >
+                                Cancel Booking
+                            </a>
+
+                        {% else %}
+
+                            <span class="cancelled-btn">
+                                Booking Cancelled
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            <br>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- =========================
+         EMPTY STATE
+    ========================= -->
+
+    <div class="empty-state">
+
+        <div class="empty-symbol">
+            🏛
+        </div>
+
+        <h2>
+            No bookings yet.
+        </h2>
+
+        <p>
+            Your next heritage journey is waiting to be discovered.
+        </p>
+
+        <a
+            href="{% url 'view_monuments_user' %}"
+            class="explore-btn"
+        >
+            Explore Monuments
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+</div>
+
+
+{% include 'footer.html' %}

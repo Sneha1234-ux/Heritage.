@@ -1,0 +1,342 @@
+<style>
+
+    .heritage-admin-nav {
+        width: 100%;
+        background: #24211D;
+        color: #FAF8F3;
+        padding: 0 7%;
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(200, 149, 98, 0.25);
+		box-sizing:border-box;
+    }
+
+
+    /* =========================
+       LOGO
+    ========================= */
+
+    .heritage-admin-logo {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 27px;
+        font-weight: 500;
+        color: #FAF8F3;
+        letter-spacing: -0.5px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .heritage-admin-logo span {
+        color: #C89562;
+    }
+
+    .heritage-admin-logo small {
+        display: block;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 8px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #C89562;
+        margin-top: 2px;
+    }
+
+
+    /* =========================
+       ADMIN LINKS
+    ========================= */
+
+    .heritage-admin-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .heritage-admin-links li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .heritage-admin-links a {
+        color: #D8D1C8;
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 0.3px;
+        transition: color 0.25s ease;
+        white-space: nowrap;
+    }
+
+    .heritage-admin-links a:hover {
+        color: #C89562;
+    }
+
+
+    /* =========================
+       ADMIN DASHBOARD LINK
+    ========================= */
+
+    .admin-home-link {
+        color: #FAF8F3 !important;
+    }
+
+    /* =========================
+       ADMIN PROFILE
+    ========================= */
+
+    .admin-profile {
+        position: relative;
+        margin-left: 10px;
+    }
+
+    .admin-profile-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #A9683F;
+        color: #FAF8F3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+
+    .admin-profile-dropdown {
+        display: none;
+        position: absolute;
+        top: 40px;
+        right: 0;
+        width: 190px;
+        background: #FAF8F3;
+        border: 1px solid #DED6CB;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        z-index: 2000;
+    }
+
+    .admin-profile:hover .admin-profile-dropdown {
+        display: block;
+    }
+
+    .admin-profile-name {
+        padding: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #29251F;
+        border-bottom: 1px solid #E5DED5;
+        margin-bottom: 5px;
+    }
+
+    .admin-profile-dropdown a {
+        display: block;
+        padding: 10px;
+        color: #29251F;
+        text-decoration: none;
+        font-size: 13px;
+        border-radius: 7px;
+    }
+
+    .admin-profile-dropdown a:hover {
+        background: #F4EFE6;
+        color: #A9683F;
+    }
+
+
+    /* =========================
+       LOGOUT
+    ========================= */
+
+    .admin-logout-link {
+        color: #FAF8F3 !important;
+        background: #A9683F;
+        padding: 10px 18px;
+        border-radius: 30px;
+    }
+
+    .admin-logout-link:hover {
+        background: #895333;
+        color: #FAF8F3 !important;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    .admin-mobile-menu {
+        display: none;
+        color: #FAF8F3;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+
+    @media (max-width: 1050px) {
+
+        .heritage-admin-nav {
+            padding: 0 5%;
+        }
+
+        .heritage-admin-links {
+            gap: 18px;
+        }
+
+        .heritage-admin-links a {
+            font-size: 12px;
+        }
+    }
+
+
+    @media (max-width: 800px) {
+
+        .heritage-admin-nav {
+            height: 68px;
+        }
+
+        .heritage-admin-links {
+            display: none;
+            position: absolute;
+            top: 68px;
+            left: 0;
+            width: 100%;
+            background: #24211D;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            padding: 15px 5%;
+            border-top: 1px solid rgba(200,149,98,.25);
+        }
+
+        .heritage-admin-links.admin-menu-open {
+            display: flex;
+        }
+
+        .heritage-admin-links li {
+            width: 100%;
+        }
+
+        .heritage-admin-links li a {
+            display: block;
+            width: 100%;
+            padding: 13px 0;
+        }
+
+        .admin-mobile-menu {
+            display: block;
+        }
+
+        .admin-profile {
+            margin-left: auto;
+            margin-right: 15px;
+        }
+    }
+
+</style>
+
+
+<nav class="heritage-admin-nav">
+
+    <!-- BRAND -->
+
+    <a href="{% url 'admin_home' %}" class="heritage-admin-logo">
+
+        Heritage<span>.</span>
+
+        <small>
+            India’s living heritage
+        </small>
+
+    </a>
+
+
+    <!-- ADMIN NAVIGATION -->
+
+    <ul class="heritage-admin-links">
+
+        <li>
+            <a href="{% url 'admin_home' %}" class="admin-home-link">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'view_user' %}">
+                Users
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'add_monument' %}">
+                Add Monument
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'view_monuments_admin' %}">
+                Monuments
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'view_booking_admin' %}">
+                Bookings
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'view_contact' %}">
+                Contact
+            </a>
+        </li>
+
+
+    </ul>
+
+    <!-- ADMIN PROFILE -->
+    <div class="admin-profile">
+        <div class="admin-profile-circle">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <div class="admin-profile-dropdown">
+            <div class="admin-profile-name">
+                {{ request.user.username }}
+            </div>
+
+            <a href="{% url 'change_password_admin' %}">
+                Change Password
+            </a>
+
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+        </div>
+    </div>
+
+
+    <div class="admin-mobile-menu">
+        ☰
+    </div>
+
+</nav>
+
+<script>
+    const adminMenuButton = document.querySelector('.admin-mobile-menu');
+    const adminNavLinks = document.querySelector('.heritage-admin-links');
+
+    if (adminMenuButton && adminNavLinks) {
+        adminMenuButton.addEventListener('click', function () {
+            adminNavLinks.classList.toggle('admin-menu-open');
+        });
+    }
+</script>

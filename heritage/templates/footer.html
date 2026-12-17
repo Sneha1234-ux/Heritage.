@@ -1,0 +1,319 @@
+{% load static %}
+
+<style>
+    .heritage-footer {
+        background: #1B1916;
+        color: #FAF8F3;
+        padding: 35px 7% 15px;
+    }
+
+    .footer-main {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 50px;
+        padding-bottom: 30px;
+    }
+
+    .footer-brand {
+        max-width: 360px;
+    }
+
+    .footer-logo {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .footer-logo span {
+        color: #C89562;
+    }
+
+    .footer-brand p {
+        color: #AFA79D;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .footer-title {
+        color: #FAF8F3;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 8px;
+    }
+
+    .footer-links a {
+        color: #AFA79D;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.25s ease;
+    }
+
+    .footer-links a:hover {
+        color: #C89562;
+    }
+
+    .footer-note {
+        color: #AFA79D;
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 330px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 14px;
+    }
+
+    .copyright {
+        color: #756C61;
+        font-size: 12px;
+    }
+
+    .footer-tag {
+        display: block;
+        margin-top: 0;
+        color: #C89562;
+    }
+
+    @media (max-width: 750px) {
+
+        .heritage-footer {
+            padding: 35px 6% 15px;
+        }
+
+        .footer-main {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding-bottom: 30px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            padding-top: 14px;
+        }
+
+        .footer-tag {
+            display: block;
+            margin-top: 0;
+        }
+    }
+</style>
+
+
+<footer class="heritage-footer">
+
+    <div class="footer-main">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+                Heritage<span>.</span>
+            </div>
+
+            <p>
+                A digital guide to India's remarkable monuments,
+                architectural traditions and the stories that shaped
+                our heritage.
+            </p>
+
+        </div>
+
+
+        <!-- EXPLORE -->
+
+        <div>
+
+            <div class="footer-title">
+                Manage
+            </div>
+
+            <ul class="footer-links">
+
+                {% if request.user.is_authenticated and request.user.is_staff %}
+
+                    <li>
+                        <a href="{% url 'view_user' %}">
+                            Users
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'add_monument' %}">
+                            Add Monument
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'view_monuments_admin' %}">
+                            Monuments
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'view_booking_admin' %}">
+                            Bookings
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'view_contact' %}">
+                            Contact
+                        </a>
+                    </li>
+
+                {% elif request.user.is_authenticated %}
+
+                    <li>
+                        <a href="{% url 'user_home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'view_monuments_user' %}">
+                            Monuments
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'user_booking' %}">
+                            My Bookings
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li>
+                        <a href="{% url 'index' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'architecture' %}">
+                            Architecture
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'contact_us' %}">
+                            Contact
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+
+        <!-- ACCOUNT -->
+
+<div>
+
+    <div class="footer-title">
+        Your Account
+    </div>
+
+    <ul class="footer-links">
+
+        {% if request.user.is_authenticated and request.user.is_staff %}
+
+            <li>
+                <a href="{% url 'admin_home' %}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'change_password_admin' %}">
+                    Change Password
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+            </li>
+
+        {% elif request.user.is_authenticated %}
+
+            <li>
+                <a href="{% url 'edit_profile' %}">
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'change_password_user' %}">
+                    Change Password
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'signup' %}">
+                    Sign Up
+                </a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+    <p class="footer-note">
+        Explore. Learn. Experience India's living heritage.
+    </p>
+
+</div>
+
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+            © 2026 Heritage. All rights reserved.
+        </div>
+
+        <div class="footer-tag">
+            India's Living Heritage
+        </div>
+
+    </div>
+
+</footer>

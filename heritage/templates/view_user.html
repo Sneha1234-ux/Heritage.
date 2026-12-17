@@ -1,0 +1,249 @@
+{% include 'admin_navigation.html' %}
+
+<style>
+body{
+    margin:0;
+    background:#F4EFE6;
+    color:#29251F;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.users-page{
+    max-width:1200px;
+    margin:45px auto 55px;
+    padding:0 25px;
+}
+
+.users-heading{
+    margin-bottom:22px;
+}
+
+.users-heading h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:32px;
+    font-weight:500;
+}
+
+.users-heading p{
+    margin:7px 0 0;
+    color:#756D63;
+    font-size:13px;
+}
+
+.users-card{
+    background:#FAF8F3;
+    border:1px solid #DED6CB;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(36,33,29,.07);
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+.users-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+.users-table th{
+    background:#24211D;
+    color:#FAF8F3;
+    padding:14px 12px;
+    text-align:left;
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:.6px;
+    white-space:nowrap;
+}
+
+.users-table td{
+    padding:13px 12px;
+    border-bottom:1px solid #E5DED4;
+    white-space:nowrap;
+}
+
+.users-table tr:last-child td{
+    border-bottom:none;
+}
+
+.users-table tbody tr:hover{
+    background:#F5F0E8;
+}
+
+.user-name{
+    font-weight:600;
+}
+
+.user-email{
+    color:#756D63;
+}
+
+.profile-img{
+    width:52px;
+    height:52px;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid #E0D5C8;
+}
+
+.no-image{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#E8DED1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#8A8177;
+    font-size:10px;
+}
+
+.delete-btn{
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:6px;
+    background:#F1E0DB;
+    color:#984B4B;
+    text-decoration:none;
+    font-size:10px;
+}
+
+.delete-btn:hover{
+    background:#E8D0C9;
+}
+
+.empty{
+    text-align:center;
+    padding:55px 20px;
+}
+
+.empty h2{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:25px;
+    font-weight:500;
+}
+
+.empty p{
+    color:#756D63;
+    font-size:13px;
+}
+
+@media(max-width:700px){
+    .users-page{
+        margin-top:30px;
+        padding:0 15px;
+    }
+}
+</style>
+
+
+<div class="users-page">
+
+    <div class="users-heading">
+        <h1>Registered Users</h1>
+        <p>View the users registered on Heritage.</p>
+    </div>
+
+
+    <div class="users-card">
+
+        {% if data %}
+
+        <div class="table-wrap">
+
+            <table class="users-table">
+
+                <tr>
+                    <th>S. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Gender</th>
+                    <th>DOB</th>
+                    <th>Profile</th>
+                    <th>Action</th>
+                </tr>
+
+
+                {% for i in data %}
+
+                <tr>
+
+                    <td>{{forloop.counter}}</td>
+
+                    <td class="user-name">
+                        {{i.user.first_name}} {{i.user.last_name}}
+                    </td>
+
+                    <td class="user-email">
+                        {{i.user.username}}
+                    </td>
+
+                    <td>
+                        {{i.mobile}}
+                    </td>
+
+                    <td>
+                        {{i.gender}}
+                    </td>
+
+                    <td>
+                        {{i.dob}}
+                    </td>
+
+                    <td>
+
+                        {% if i.image %}
+                            <img
+                                src="{{i.image.url}}"
+                                class="profile-img"
+                                alt="Profile"
+                            >
+                        {% else %}
+                            <div class="no-image">
+                                No Image
+                            </div>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'delete_user' i.user.id %}"
+                            class="delete-btn"
+                            onclick="return confirm('Are you sure?')"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <h2>No Users Found</h2>
+            <p>There are currently no registered users.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+{% include 'footer.html' %}

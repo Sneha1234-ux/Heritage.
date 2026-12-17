@@ -1,0 +1,610 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Monuments | Heritage.</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F4EFE6;
+            color: #29251F;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+           PAGE INTRO
+        ========================= */
+
+        .explore-hero {
+            background: #24211D;
+            color: #FAF8F3;
+            padding: 95px 7% 85px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #C89562;
+            margin-bottom: 20px;
+        }
+
+        .explore-hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(48px, 7vw, 82px);
+            font-weight: 400;
+            line-height: 0.98;
+            max-width: 850px;
+        }
+
+        .explore-hero h1 em {
+            color: #C89562;
+            font-style: italic;
+        }
+
+        .explore-hero p {
+            max-width: 610px;
+            margin-top: 28px;
+            color: #CFC8BE;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+              NAVIGATION 
+        ========================= */
+
+        .heritage-search{
+            display:flex;
+            max-width:600px;
+            margin:28px 0 45px;
+            background:#FAF8F3;
+            border:1px solid #D8CEC1;
+            border-radius:40px;
+            overflow:hidden;
+        }
+
+        .heritage-search input{
+            flex:1;
+            border:none;
+            outline:none;
+            background:transparent;
+            padding:15px 22px;
+            font-size:13px;
+            color:#29251F;
+        }
+
+        .heritage-search input::placeholder{
+            color:#8A8177;
+        }
+
+        .heritage-search button{
+            border:none;
+            background:#A9683F;
+            color:#FAF8F3;
+            padding:0 28px;
+            font-size:12px;
+            letter-spacing:.5px;
+            cursor:pointer;
+            transition:.25s ease;
+        }
+
+        .heritage-search button:hover{
+            background:#895333;
+        }
+
+        @media(max-width:600px){
+            .heritage-search{
+                width:100%;
+            }
+
+            .heritage-search input{
+                min-width:0;
+            }
+
+            .heritage-search button{
+                padding:0 20px;
+            }
+        }
+
+
+        /* =========================
+           MONUMENT COLLECTION
+        ========================= */
+
+        .collection {
+            padding: 85px 7% 110px;
+        }
+
+        .collection-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 45px;
+            gap: 30px;
+        }
+
+        .collection-heading h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 40px;
+            font-weight: 400;
+        }
+
+        .destination-count {
+            color: #756C61;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .monument-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .monument-card {
+            background: #FAF8F3;
+            border: 1px solid #E4DDD2;
+            overflow: hidden;
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .monument-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(36, 33, 29, 0.13);
+        }
+
+
+        /* =========================
+           IMAGE
+        ========================= */
+
+        .monument-image {
+            height: 290px;
+            position: relative;
+            overflow: hidden;
+            background: #DDD6CB;
+        }
+
+        .monument-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .monument-card:hover .monument-image img {
+            transform: scale(1.06);
+        }
+
+        .status {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            padding: 8px 13px;
+            background: #FAF8F3;
+            color: #29251F;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           CARD CONTENT
+        ========================= */
+
+        .card-content {
+            padding: 27px;
+        }
+
+        .location {
+            color: #A9683F;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .card-content h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 29px;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 14px;
+        }
+
+        .history {
+            color: #756C61;
+            font-size: 14px;
+            line-height: 1.75;
+            min-height: 74px;
+        }
+
+
+        /* =========================
+           CARD FOOTER
+        ========================= */
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            margin-top: 24px;
+            padding-top: 19px;
+
+            border-top: 1px solid #E4DDD2;
+        }
+
+        .price {
+            color: #756C61;
+            font-size: 12px;
+        }
+
+        .price strong {
+            display: block;
+            margin-top: 3px;
+
+            color: #29251F;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 400;
+        }
+
+        .story-link {
+            color: #A9683F;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            transition: color 0.25s ease;
+        }
+
+        .story-link:hover {
+            color: #895333;
+        }
+
+
+        /* =========================
+           PLAN VISIT BUTTON
+        ========================= */
+
+        .visit-btn {
+            display: block;
+            width: 100%;
+
+            margin-top: 18px;
+            padding: 14px 18px;
+
+            background: #A9683F;
+            color: #FAF8F3;
+
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+
+            transition: background 0.3s ease;
+        }
+
+        .visit-btn:hover {
+            background: #895333;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            padding: 110px 30px;
+            text-align: center;
+
+            background: #FAF8F3;
+            border: 1px solid #E4DDD2;
+        }
+
+        .empty-state h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: #756C61;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .monument-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .explore-hero {
+                padding: 70px 6% 65px;
+            }
+
+            .collection {
+                padding: 60px 6% 75px;
+            }
+
+            .collection-heading {
+                display: block;
+            }
+
+            .destination-count {
+                display: block;
+                margin-top: 12px;
+            }
+
+            .monument-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .monument-image {
+                height: 250px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+{% if request.user.is_authenticated %}
+    {% include 'user_navigation.html' %}
+{% else %}
+    {% include 'navigation.html' %}
+{% endif %}
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="explore-hero">
+
+    <div class="eyebrow">
+        The Heritage Collection
+    </div>
+
+    <h1>
+        Explore India's
+        <em>monuments.</em>
+    </h1>
+
+    <p>
+        Discover places shaped by centuries of history, architecture,
+        culture and craftsmanship. Find a monument, learn its story,
+        and plan your visit.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     COLLECTION
+========================= -->
+
+<section class="collection">
+
+    <div class="collection-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                Places to discover
+            </div>
+
+            <h2>
+                All Monuments
+            </h2>
+
+            <form method="post" action="{% url 'search' %}" class="heritage-search">
+                {% csrf_token %}
+                
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Search monument, city or state..."
+                    required
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+        </div>
+
+
+        <div class="destination-count">
+
+            {{ data|length }} destinations
+
+        </div>
+
+    </div>
+
+
+    {% if data %}
+
+    <div class="monument-grid">
+
+        {% for i in data %}
+
+        <article class="monument-card">
+
+
+            <!-- IMAGE -->
+
+            <div class="monument-image">
+
+                {% if i.image %}
+
+                    <img
+                        src="{{ i.image.url }}"
+                        alt="{{ i.p_name }}"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'images/b1.jpg' %}"
+                        alt="{{ i.p_name }}"
+                    >
+
+                {% endif %}
+
+
+                <div class="status">
+                    {{ i.status }}
+                </div>
+
+            </div>
+
+
+            <!-- CONTENT -->
+
+            <div class="card-content">
+
+
+                <div class="location">
+
+                    {{ i.p_city }}, {{ i.p_state }}
+
+                </div>
+
+
+                <h3>
+
+                    {{ i.p_name }}
+
+                </h3>
+
+
+                <p class="history">
+
+                    {{ i.history|truncatechars:130 }}
+
+                </p>
+
+
+                <!-- CARD FOOTER -->
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        From
+
+                        <strong>
+                            ₹{{ i.t_price }}
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'more_detail' i.id %}"
+                        class="story-link"
+                    >
+
+                        View story →
+
+                    </a>
+
+                </div>
+
+
+                {% if i.status == "Available" %}
+
+                <a
+                    href="{% url 'book_monument' i.id %}"
+                    class="visit-btn"
+                >
+
+                    Plan a Visit
+
+                </a>
+
+                {% endif %}
+
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- NO MONUMENTS -->
+
+    <div class="empty-state">
+
+        <h2>
+            No monuments yet.
+        </h2>
+
+        <p>
+            The heritage collection is waiting for its first destination.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+</section>
+
+
+{% include 'footer.html' %}
+
+
+</body>
+</html>

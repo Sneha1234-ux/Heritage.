@@ -1,0 +1,346 @@
+{% load static %}
+{% include 'admin_navigation.html' %}
+
+<style>
+body{
+    margin:0;
+    background:#F4EFE6;
+    color:#29251F;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.edit-page{
+    max-width:1180px;
+    margin:38px auto 55px;
+    padding:0 25px;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:55px;
+    align-items:center;
+}
+
+.edit-card{
+    background:#FAF8F3;
+    border:1px solid #DED6CB;
+    border-radius:18px;
+    padding:32px 38px;
+    box-shadow:0 10px 30px rgba(36,33,29,.08);
+}
+
+.edit-card h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:30px;
+    font-weight:500;
+}
+
+.subtitle{
+    margin:7px 0 25px;
+    color:#756D63;
+    font-size:13px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.form-group{
+    margin-bottom:2px;
+}
+
+.form-group.full{
+    grid-column:1 / -1;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    box-sizing:border-box;
+    padding:10px 11px;
+    border:1px solid #D8D0C5;
+    border-radius:7px;
+    background:#fff;
+    color:#29251F;
+    font-size:12px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#A9683F;
+}
+
+.form-group textarea{
+    height:80px;
+    resize:none;
+}
+
+.current-image{
+    width:90px;
+    height:65px;
+    object-fit:cover;
+    border-radius:7px;
+    border:1px solid #D8D0C5;
+    margin-top:5px;
+}
+
+.update-btn{
+    width:180px;
+    margin-top:20px;
+    padding:11px;
+    border:0;
+    border-radius:25px;
+    background:#A9683F;
+    color:white;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.update-btn:hover{
+    background:#895333;
+}
+
+
+/* DECORATIVE IMAGE */
+
+.edit-visual{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:480px;
+}
+
+.image-frame{
+    width:290px;
+    height:390px;
+    padding:9px;
+    background:#FAF8F3;
+    border:1px solid #D8CFC2;
+    border-radius:48% 48% 45% 45%;
+    box-shadow:0 15px 35px rgba(36,33,29,.12);
+    transform:rotate(3deg);
+}
+
+.image-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:46% 46% 43% 43%;
+    display:block;
+}
+
+.visual-note{
+    position:absolute;
+    margin-top:350px;
+    margin-left:150px;
+    background:#24211D;
+    color:#C89562;
+    padding:11px 18px;
+    border-radius:25px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:12px;
+}
+
+@media(max-width:850px){
+    .edit-page{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .edit-visual{
+        min-height:350px;
+    }
+}
+
+@media(max-width:600px){
+    .edit-page{
+        padding:0 15px;
+        margin-top:25px;
+    }
+
+    .edit-card{
+        padding:25px 20px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+}
+</style>
+
+
+<div class="edit-page">
+
+    <div class="edit-card">
+
+        <h1>Edit Monument</h1>
+
+        <p class="subtitle">
+            Update the details of this heritage destination.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Monument Name</label>
+                    <input
+                        type="text"
+                        name="pname"
+                        value="{{data.p_name}}"
+                        placeholder="Enter monument name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>State</label>
+                    <input
+                        type="text"
+                        name="pstate"
+                        value="{{data.p_state}}"
+                        placeholder="Enter state"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>City</label>
+                    <input
+                        type="text"
+                        name="pcity"
+                        value="{{data.p_city}}"
+                        placeholder="Enter city"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Entry Price</label>
+                    <input
+                        type="text"
+                        name="tprice"
+                        value="{{data.t_price}}"
+                        placeholder="Price per person"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select name="status">
+
+                        {% if data.status == "Available" %}
+                            <option value="Available" selected>Available</option>
+                            <option value="Not Available">Not Available</option>
+                        {% else %}
+                            <option value="Available">Available</option>
+                            <option value="Not Available" selected>Not Available</option>
+                        {% endif %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload New Image</label>
+                    <input
+                        type="file"
+                        name="image"
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>Activities</label>
+
+                    <input
+                        type="text"
+                        name="activity"
+                        value="{{data.activity}}"
+                        placeholder="Things visitors can explore or experience"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>History</label>
+
+                    <textarea
+                        name="phistory"
+                        placeholder="Brief historical information"
+                        required
+                    >{{data.history}}</textarea>
+                </div>
+
+            </div>
+
+            <center>
+                <button type="submit" class="update-btn">
+                    Update Monument
+                </button>
+            </center>
+
+        </form>
+
+    </div>
+
+
+    <div class="edit-visual">
+
+        <div class="image-frame">
+
+            {% if data.image %}
+                <img src="{{data.image.url}}" alt="Monument">
+            {% else %}
+                <img src="{% static 'images/b2.jpg' %}" alt="Heritage">
+            {% endif %}
+
+        </div>
+
+        <div class="visual-note">
+            Preserving India's living heritage.
+        </div>
+
+    </div>
+
+</div>
+
+
+{% if error == "no" %}
+
+<script>
+alert("Monument Detail Updated Successfully");
+window.location.href = "{% url 'view_monuments_admin' %}";
+</script>
+
+{% endif %}
+
+
+{% if error == "yes" %}
+
+<script>
+alert("Something Wrong, Try Again...");
+</script>
+
+{% endif %}
+
+
+{% include 'footer.html' %}

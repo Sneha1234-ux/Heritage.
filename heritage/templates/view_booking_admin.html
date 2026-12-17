@@ -1,0 +1,389 @@
+{% include 'admin_navigation.html' %}
+
+<style>
+body{
+    margin:0;
+    background:#F4EFE6;
+    color:#29251F;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.booking-page{
+    max-width:1250px;
+    margin:45px auto 55px;
+    padding:0 25px;
+}
+
+/* HEADING */
+.booking-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:22px;
+}
+
+.booking-header h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:32px;
+    font-weight:500;
+}
+
+.booking-header p{
+    margin:7px 0 0;
+    color:#756D63;
+    font-size:13px;
+}
+
+/* SEARCH */
+.search-area{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.search-area input[type="search"]{
+    width:280px;
+    padding:10px 13px;
+    border:1px solid #D8D0C5;
+    border-radius:7px;
+    background:#FAF8F3;
+    color:#29251F;
+    outline:none;
+    font-size:13px;
+}
+
+.search-area input[type="search"]:focus{
+    border-color:#A9683F;
+}
+
+.search-btn{
+    border:0;
+    background:#24211D;
+    color:#FAF8F3;
+    padding:10px 18px;
+    border-radius:7px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.cancel-search{
+    color:#A9683F;
+    text-decoration:none;
+    font-size:12px;
+    padding:9px 5px;
+}
+
+/* TABLE CARD */
+.booking-card{
+    background:#FAF8F3;
+    border:1px solid #DED6CB;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(36,33,29,.07);
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+.booking-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+.booking-table th{
+    background:#24211D;
+    color:#FAF8F3;
+    padding:14px 11px;
+    text-align:left;
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:.6px;
+    white-space:nowrap;
+}
+
+.booking-table td{
+    padding:14px 11px;
+    border-bottom:1px solid #E5DED4;
+    white-space:nowrap;
+}
+
+.booking-table tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.booking-table tbody tr:hover{
+    background:#F5F0E8;
+}
+
+.name{
+    font-weight:600;
+}
+
+.email{
+    color:#756D63;
+}
+
+/* STATUS */
+.status{
+    display:inline-block;
+    text-decoration:none;
+    padding:5px 11px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.pending{
+    background:#F2E4C9;
+    color:#8A612B;
+}
+
+.confirm{
+    background:#DDEBDD;
+    color:#477047;
+}
+
+.canceled{
+    background:#F1DADA;
+    color:#984B4B;
+}
+
+/* DELETE */
+.delete-btn{
+    display:inline-block;
+    padding:6px 11px;
+    border-radius:6px;
+    background:#F1E0DB;
+    color:#984B4B;
+    text-decoration:none;
+    font-size:10px;
+}
+
+.delete-btn:hover{
+    background:#E8D0C9;
+}
+
+/* EMPTY */
+.no-booking{
+    text-align:center;
+    padding:55px 20px;
+}
+
+.no-booking h2{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:25px;
+    font-weight:500;
+}
+
+.no-booking p{
+    color:#756D63;
+    font-size:13px;
+    margin-top:8px;
+}
+
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .booking-page{
+        margin-top:30px;
+        padding:0 15px;
+    }
+
+    .booking-header{
+        display:block;
+    }
+
+    .booking-header h1{
+        font-size:28px;
+    }
+
+    .search-area{
+        flex-wrap:wrap;
+    }
+
+    .search-area input[type="search"]{
+        width:100%;
+    }
+
+}
+</style>
+
+
+<div class="booking-page">
+
+    <!-- HEADING -->
+    <div class="booking-header">
+        <div>
+            <h1>All Bookings</h1>
+            <p>View and manage visitor booking requests.</p>
+        </div>
+    </div>
+
+
+    <!-- SEARCH -->
+    <form method="POST" action="/searchh" class="search-area">
+
+        {% csrf_token %}
+
+        <input
+            type="search"
+            name="name"
+            placeholder="Search booking by email"
+        >
+
+        <input
+            type="submit"
+            value="Search"
+            class="search-btn"
+        >
+
+        <a
+            href="{% url 'view_booking_admin' %}"
+            class="cancel-search"
+        >
+            Clear
+        </a>
+
+    </form>
+
+
+    <!-- TABLE -->
+    <div class="booking-card">
+
+        {% if data %}
+
+        <div class="table-wrap">
+
+            <table class="booking-table">
+
+                <tr>
+                    <th>S. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Booking Date</th>
+                    <th>Total Ticket</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+
+                {% for i in data %}
+
+                <tr>
+
+                    <td>{{forloop.counter}}</td>
+
+                    <td class="name">
+                        {{i.full_name}}
+                    </td>
+
+                    <td class="email">
+                        {{i.email}}
+                    </td>
+
+                    <td>
+                        {{i.contact}}
+                    </td>
+
+                    <td>
+                        {{i.booking_date}}
+                    </td>
+
+                    <td>
+                        {{i.total_ticket}} Ticket{% if i.total_ticket != 1 %}s{% endif %}
+                    </td>
+
+                    <td>
+                        <strong>₹{{i.price}}</strong>
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    {% if i.status == "Pending" %}
+
+                    <td>
+                        <a
+                            href="{% url 'change_status' i.id %}"
+                            class="status pending"
+                        >
+                            {{i.status}}
+                        </a>
+                    </td>
+
+                    {% endif %}
+
+
+                    {% if i.status == "Confirm" %}
+
+                    <td>
+                        <a
+                            href="{% url 'change_status' i.id %}"
+                            class="status confirm"
+                        >
+                            {{i.status}}
+                        </a>
+                    </td>
+
+                    {% endif %}
+
+
+                    {% if i.status == "Canceled" %}
+
+                    <td>
+                        <a
+                            href="{% url 'change_status' i.id %}"
+                            class="status canceled"
+                        >
+                            {{i.status}}
+                        </a>
+                    </td>
+
+                    {% endif %}
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <a
+                            href="{% url 'delete_booking' i.id %}"
+                            onclick="return confirm('Are you sure?')"
+                            class="delete-btn"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-booking">
+            <h2>No Booking Data Found</h2>
+            <p>There are currently no booking records to display.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+{% include 'footer.html' %}

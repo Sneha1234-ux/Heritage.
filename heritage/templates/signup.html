@@ -1,0 +1,1137 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Heritage.</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F4EFE6;
+            color: #29251F;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+
+            padding: 28px 6%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            color: white;
+        }
+
+        .brand {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            letter-spacing: .3px;
+        }
+
+        .brand-accent {
+            color: #C89562;
+        }
+
+        .brand-tagline {
+            display: block;
+            margin-top: 4px;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8px;
+            font-weight: 400;
+
+            letter-spacing: 1.2px;
+            color: #D8B080;
+
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+
+            font-size: 14px;
+            letter-spacing: .5px;
+        }
+
+        .nav-links a:hover {
+            color: #C89562;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .signup-hero {
+            min-height: 470px;
+
+            display: flex;
+            align-items: flex-end;
+
+            padding: 0 7% 65px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(25,22,19,.88),
+                    rgba(25,22,19,.48),
+                    rgba(25,22,19,.20)
+                ),
+                url("{% static 'images/b2.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: white;
+        }
+
+        .eyebrow {
+            color: #C89562;
+
+            text-transform: uppercase;
+            letter-spacing: 3px;
+
+            font-size: 12px;
+
+            margin-bottom: 18px;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: clamp(42px, 6vw, 72px);
+
+            font-weight: 400;
+            line-height: .98;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 em {
+            color: #D8B080;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            max-width: 550px;
+
+            color: #E7E0D6;
+
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           SIGNUP SECTION
+        ========================= */
+
+        .signup-section {
+            padding: 85px 7% 110px;
+        }
+
+        .signup-layout {
+            max-width: 1120px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1.25fr .75fr;
+
+            gap: 70px;
+
+            align-items: start;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-card {
+            background: #FAF8F3;
+
+            padding: 48px;
+
+            border: 1px solid rgba(41,37,31,.10);
+        }
+
+        .form-heading {
+            margin-bottom: 38px;
+        }
+
+        .form-heading h2 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 34px;
+
+            font-weight: 400;
+
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #756D63;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 24px 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 9px;
+
+            color: #514A42;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.2px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        input[type="date"],
+        input[type="file"] {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid #D8D0C5;
+
+            background: #F4EFE6;
+
+            color: #29251F;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: .25s;
+        }
+
+        input:focus {
+            border-color: #A9683F;
+            background: #FAF8F3;
+        }
+
+        input[type="file"] {
+            padding: 11px;
+        }
+
+
+        /* =========================
+           GENDER
+        ========================= */
+
+        .gender-box {
+            min-height: 47px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 28px;
+
+            padding: 0 15px;
+
+            border: 1px solid #D8D0C5;
+
+            background: #F4EFE6;
+        }
+
+        .gender-option {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 13px;
+
+            color: #514A42;
+        }
+
+        .gender-option input {
+            accent-color: #A9683F;
+        }
+
+
+        /* =========================
+           SUBMIT
+        ========================= */
+
+        .submit-area {
+            margin-top: 35px;
+        }
+
+        .submit-btn {
+            width: 100%;
+
+            padding: 16px 22px;
+
+            border: none;
+
+            background: #29251F;
+
+            color: #FAF8F3;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.8px;
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+        .submit-btn:hover {
+            background: #A9683F;
+        }
+
+        .login-note {
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #756D63;
+
+            font-size: 12px;
+        }
+
+        .login-note a {
+            color: #A9683F;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           SIDE CONTENT
+        ========================= */
+
+        .side-content {
+            padding-top: 15px;
+        }
+
+        .side-image {
+            height: 250px;
+
+            overflow: hidden;
+
+            margin-bottom: 35px;
+        }
+
+        .side-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        .side-content h3 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 30px;
+
+            font-weight: 400;
+
+            line-height: 1.15;
+
+            margin-bottom: 18px;
+        }
+
+        .side-content h3 em {
+            color: #A9683F;
+
+            font-style: italic;
+        }
+
+        .side-content p {
+            color: #756D63;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+
+            margin-bottom: 28px;
+        }
+
+        .side-line {
+            width: 55px;
+
+            height: 2px;
+
+            background: #C89562;
+
+            margin-bottom: 25px;
+        }
+
+        .side-small {
+            color: #81786D;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #1B1916;
+
+            color: #B8B0A6;
+
+            padding: 70px 7% 30px;
+        }
+
+        .footer-main {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr 1fr;
+
+            gap: 80px;
+        }
+
+        .footer-brand h2 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            color: #FAF8F3;
+
+            font-size: 34px;
+
+            font-weight: 400;
+
+            margin-bottom: 18px;
+        }
+
+        .footer-brand p {
+            max-width: 380px;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+
+            color: #B8B0A6;
+        }
+
+        .footer-column {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .footer-column h4 {
+            color: #FAF8F3;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: #B8B0A6;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: .25s;
+        }
+
+        .footer-column a:hover {
+            color: #C89562;
+        }
+
+        .footer-bottom {
+            max-width: 1120px;
+
+            margin: 55px auto 0;
+
+            padding-top: 22px;
+
+            border-top: 1px solid rgba(255,255,255,.10);
+
+            font-size: 11px;
+
+            color: #756D63;
+        }
+
+
+        /* =========================
+           FOOTER RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+
+                gap: 45px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            footer {
+                padding: 55px 6% 25px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+            .footer-bottom {
+                margin-top: 40px;
+            }
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .signup-layout {
+                grid-template-columns: 1fr;
+
+                gap: 55px;
+            }
+
+            .side-content {
+                padding-top: 0;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 22px 5%;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .brand-tagline {
+                font-size: 7px;
+
+                letter-spacing: 1px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .signup-hero {
+                min-height: 330px;
+
+                padding: 0 6% 50px;
+            }
+
+            .signup-section {
+                padding: 55px 6% 75px;
+            }
+
+            .form-card {
+                padding: 28px 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+
+                gap: 21px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        Heritage<span class="brand-accent">.</span>
+
+        <span class="brand-tagline">
+            India’s living heritage
+        </span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'index' %}">
+            Home
+        </a>
+
+        <a href="{% url 'view_monuments_user' %}">
+            Explore
+        </a>
+
+        <a href="{% url 'architecture' %}">
+            Architecture
+        </a>
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="signup-hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Begin your journey
+        </div>
+
+        <h1>
+            Create your
+            <em>account.</em>
+        </h1>
+
+        <p>
+            Save your details, explore India's heritage,
+            and plan meaningful visits to the monuments
+            that shaped its history.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     SIGNUP
+========================= -->
+
+<section class="signup-section">
+
+    <div class="signup-layout">
+
+
+        <!-- FORM -->
+
+        <form
+            class="form-card"
+            name="signup"
+            method="post"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <div class="form-heading">
+
+                <h2>
+                    Create your account
+                </h2>
+
+                <p>
+                    A few details and you're ready to explore.
+                </p>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- FIRST NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="fname"
+                        placeholder="Enter first name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- LAST NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="lname"
+                        placeholder="Enter last name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CONTACT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="contact"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DOB -->
+
+                <div class="form-group">
+
+                    <label>
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="date"
+                        name="dob"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label>
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- GENDER -->
+
+                <div class="form-group">
+
+                    <label>
+                        Gender
+                    </label>
+
+                    <div class="gender-box">
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Male"
+                                required
+                            >
+
+                            Male
+
+                        </label>
+
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Female"
+                            >
+
+                            Female
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PROFILE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        name="profile_pic"
+                        accept="image/*"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="submit-area">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Create Account
+                </button>
+
+            </div>
+
+
+
+            <div class="login-note">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">
+                    Login here
+                </a>
+
+            </div>
+
+
+        </form>
+
+
+
+        <!-- SIDE -->
+
+        <div class="side-content">
+
+            <div class="side-image">
+
+                <img
+                    src="{% static 'images/gateway-of-india.jpg' %}"
+                    alt="Indian Heritage"
+                >
+
+            </div>
+
+
+            <div class="side-line"></div>
+
+
+            <h3>
+                Every journey
+                <em>begins somewhere.</em>
+            </h3>
+
+
+            <p>
+                From grand monuments to forgotten architectural
+                details, discover the stories behind India's
+                most remarkable places.
+            </p>
+
+
+            <div class="side-small">
+                Explore · Discover · Remember
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-main">
+
+
+        <div class="footer-brand">
+
+            <h2>
+                Heritage.
+            </h2>
+
+            <p>
+                A digital travel guide dedicated to India's
+                monuments, architecture and cultural heritage.
+            </p>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                Explore
+            </h4>
+
+            <a href="{% url 'view_monuments_user' %}">
+                Monuments
+            </a>
+
+            <a href="{% url 'architecture' %}">
+                Architecture
+            </a>
+
+            <a href="{% url 'index' %}#about">
+                About
+            </a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                Account
+            </h4>
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'contact_us' %}">
+                Contact
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        © 2026 Heritage. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+    document.querySelector("form").addEventListener("submit", function(e) {
+
+        const password =
+            document.querySelector('input[name="password"]').value;
+
+        const confirmPassword =
+            document.querySelector('input[name="cpassword"]').value;
+
+
+        if (password !== confirmPassword) {
+
+            e.preventDefault();
+
+            alert("Passwords do not match.");
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

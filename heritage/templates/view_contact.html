@@ -1,0 +1,248 @@
+{% include 'admin_navigation.html' %}
+
+<style>
+body{
+    margin:0;
+    background:#F4EFE6;
+    color:#29251F;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.contact-page{
+    max-width:1150px;
+    margin:45px auto 55px;
+    padding:0 25px;
+}
+
+.contact-heading{
+    margin-bottom:22px;
+}
+
+.contact-heading h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:32px;
+    font-weight:500;
+}
+
+.contact-heading p{
+    margin:7px 0 0;
+    color:#756D63;
+    font-size:13px;
+}
+
+.contact-card{
+    background:#FAF8F3;
+    border:1px solid #DED6CB;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(36,33,29,.07);
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+.contact-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+.contact-table th{
+    background:#24211D;
+    color:#FAF8F3;
+    padding:14px 13px;
+    text-align:left;
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:.6px;
+}
+
+.contact-table td{
+    padding:15px 13px;
+    border-bottom:1px solid #E5DED4;
+}
+
+.contact-table tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.contact-table tbody tr:hover{
+    background:#F5F0E8;
+}
+
+.contact-name{
+    font-weight:600;
+}
+
+.contact-email{
+    color:#756D63;
+}
+
+.purpose{
+    max-width:350px;
+    white-space:normal;
+    line-height:1.5;
+    color:#514B44;
+}
+
+.delete-btn{
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:6px;
+    background:#F1E0DB;
+    color:#984B4B;
+    text-decoration:none;
+    font-size:10px;
+}
+
+.delete-btn:hover{
+    background:#E8D0C9;
+}
+
+/* EMPTY STATE */
+
+.empty-state{
+    text-align:center;
+    padding:55px 20px;
+}
+
+.empty-state h2{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:27px;
+    font-weight:500;
+}
+
+.empty-state p{
+    margin:8px 0 20px;
+    color:#756D63;
+    font-size:13px;
+}
+
+.back-btn{
+    display:inline-block;
+    padding:9px 18px;
+    border-radius:22px;
+    background:#A9683F;
+    color:#fff;
+    text-decoration:none;
+    font-size:12px;
+}
+
+.back-btn:hover{
+    background:#895333;
+}
+
+@media(max-width:700px){
+    .contact-page{
+        margin-top:30px;
+        padding:0 15px;
+    }
+
+    .contact-heading h1{
+        font-size:28px;
+    }
+
+    .contact-table{
+        min-width:750px;
+    }
+}
+</style>
+
+
+<div class="contact-page">
+
+    <div class="contact-heading">
+        <h1>Contact Details</h1>
+        <p>View messages and enquiries submitted by visitors.</p>
+    </div>
+
+
+    <div class="contact-card">
+
+        {% if data %}
+
+        <div class="table-wrap">
+
+            <table class="contact-table">
+
+                <tr>
+                    <th>S. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Purpose</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for i in data %}
+
+                <tr>
+
+                    <td>
+                        {{forloop.counter}}
+                    </td>
+
+                    <td class="contact-name">
+                        {{i.c_name}}
+                    </td>
+
+                    <td class="contact-email">
+                        {{i.c_email}}
+                    </td>
+
+                    <td>
+                        {{i.c_mobile}}
+                    </td>
+
+                    <td class="purpose">
+                        {{i.c_purpose}}
+                    </td>
+
+                    <td>
+                        <a
+                            href="{% url 'delete_contact' i.id %}"
+                            class="delete-btn"
+                            onclick="return confirm('Are you sure?')"
+                        >
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h2>No Contact Messages</h2>
+
+            <p>
+                There are currently no enquiries or messages from visitors.
+            </p>
+
+            <a
+                href="{% url 'admin_home' %}"
+                class="back-btn"
+            >
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+{% include 'footer.html' %}

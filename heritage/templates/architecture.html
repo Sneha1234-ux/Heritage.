@@ -1,0 +1,1188 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Architecture | Heritage.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F4EFE6;
+            color: #29251F;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 28px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            color: white;
+        }
+
+        .logo {
+            display: block;
+            font-family:Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .logo span {
+            color: #C89562;
+        }
+
+        .logo-tagline {
+            display: block;
+            margin-top: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            color: #C89562;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 34px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D29A64;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 720px;
+            padding: 180px 7% 100px;
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(25, 23, 20, 0.92) 0%,
+                    rgba(25, 23, 20, 0.70) 45%,
+                    rgba(25, 23, 20, 0.28) 100%
+                ),
+                url("{% static 'images/b2.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            color: #D29A64;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(60px, 7vw, 105px);
+            font-weight: normal;
+            line-height: 0.95;
+            margin-bottom: 35px;
+        }
+
+        .hero h1 span {
+            color: #D29A64;
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: #ddd6cb;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* ================= INTRO ================= */
+
+        .intro {
+            padding: 120px 7%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .intro-label {
+            color: #A9683F;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 5vw, 70px);
+            font-weight: normal;
+            line-height: 1.05;
+        }
+
+        .intro h2 span {
+            color: #A9683F;
+            font-style: italic;
+        }
+
+        .intro-text {
+            color: #6d655b;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .intro-text p + p {
+            margin-top: 20px;
+        }
+
+        /* ================= STYLES ================= */
+
+        .styles-section {
+            padding: 40px 7% 130px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 55px;
+        }
+
+        .section-heading .small {
+            color: #A9683F;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 5vw, 65px);
+            font-weight: normal;
+            line-height: 1;
+        }
+
+        .section-heading p {
+            max-width: 390px;
+            color: #766e65;
+            font-size: 15px;
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .style-card {
+            background: #EAE2D5;
+            min-height: 560px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease;
+        }
+
+        .style-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .style-image {
+            height: 330px;
+            overflow: hidden;
+        }
+
+        .style-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .style-card:hover .style-image img {
+            transform: scale(1.06);
+        }
+
+        .style-content {
+            padding: 32px 34px 35px;
+            position: relative;
+        }
+
+        .style-number {
+            color: #A9683F;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .style-content h3 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .style-content p {
+            color: #6d655b;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .examples {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .examples span {
+            border: 1px solid #CFC2B1;
+            padding: 6px 10px;
+            font-size: 11px;
+            color: #665e55;
+        }
+
+        /* ================= ELEMENTS ================= */
+
+        .elements-section {
+            padding: 120px 7%;
+            background: #24211D;
+            color: white;
+        }
+
+        .elements-header {
+            max-width: 700px;
+            margin-bottom: 65px;
+        }
+
+        .elements-header .small {
+            color: #D29A64;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .elements-header h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 5vw, 70px);
+            font-weight: normal;
+            line-height: 1;
+        }
+
+        .elements-header h2 span {
+            color: #D29A64;
+            font-style: italic;
+        }
+
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #4a453f;
+        }
+
+        .element {
+            background: #24211D;
+            padding: 45px 35px;
+            min-height: 250px;
+        }
+
+        .element-number {
+            color: #D29A64;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .element h3 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .element p {
+            color: #aaa39a;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ================= TIMELINE ================= */
+
+        .timeline-section {
+            padding: 130px 7%;
+        }
+
+        .timeline-title {
+            max-width: 650px;
+            margin-bottom: 70px;
+        }
+
+        .timeline-title .small {
+            color: #A9683F;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .timeline-title h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 5vw, 68px);
+            font-weight: normal;
+            line-height: 1;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            border-top: 1px solid #CFC4B6;
+        }
+
+        .timeline-item {
+            padding: 28px 22px 0 0;
+            border-right: 1px solid #CFC4B6;
+            margin-right: 22px;
+        }
+
+        .timeline-item:last-child {
+            border-right: none;
+        }
+
+        .timeline-item .year {
+            color: #A9683F;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            color: #756d64;
+            font-size: 13px;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            padding: 120px 7%;
+            background:
+                linear-gradient(
+                    rgba(25, 23, 20, 0.86),
+                    rgba(25, 23, 20, 0.86)
+                ),
+                url("{% static 'images/Mysore Palace.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(45px, 6vw, 78px);
+            font-weight: normal;
+            line-height: 1;
+            max-width: 900px;
+            margin: 0 auto 25px;
+        }
+
+        .cta h2 span {
+            color: #D29A64;
+            font-style: italic;
+        }
+
+        .cta p {
+            color: #c9c1b7;
+            max-width: 550px;
+            margin: 0 auto 35px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            border: 1px solid #D29A64;
+            padding: 14px 28px;
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #D29A64;
+            color: #24211D;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #1B1916;
+            color: white;
+            padding: 70px 7% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 80px;
+            padding-bottom: 60px;
+        }
+
+        footer h3 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #958f87;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .footer-heading {
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .copyright {
+            border-top: 1px solid #37332e;
+            padding-top: 20px;
+            color: #68635d;
+            font-size: 11px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .style-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .elements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                border-top: none;
+            }
+
+            .timeline-item {
+                border-right: none;
+                border-top: 1px solid #CFC4B6;
+                padding-top: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 22px 5%;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 650px;
+                padding: 150px 5% 80px;
+            }
+
+            .hero h1 {
+                font-size: 58px;
+            }
+
+            .intro,
+            .styles-section,
+            .elements-section,
+            .timeline-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .style-image {
+                height: 250px;
+            }
+
+            .style-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="{% url 'index' %}" class="logo">
+        Heritage<span>.</span>
+        <span class="logo-tagline">INDIA'S LIVING HERITAGE</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'view_monuments_user' %}">Explore</a>
+        <a href="{% url 'architecture' %}">Architecture</a>
+        <a href="{% url 'login' %}">Login</a>
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            The language of Indian heritage
+        </div>
+
+        <h1>
+            Architecture
+            <span>tells the story.</span>
+        </h1>
+
+        <p>
+            From imperial domes and carved stone to ornate façades
+            and colonial landmarks, India's architecture reflects
+            the people, cultures and eras that shaped the country.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTRO ================= -->
+
+<section class="intro">
+
+    <div>
+
+        <div class="intro-label">
+            ARCHITECTURAL TRADITIONS
+        </div>
+
+        <h2>
+            Built by different eras.
+            <span>Remembered forever.</span>
+        </h2>
+
+    </div>
+
+    <div class="intro-text">
+
+        <p>
+            India's architectural heritage is not defined by a single
+            style. Across centuries, different dynasties, kingdoms
+            and cultural influences created distinct architectural
+            identities.
+        </p>
+
+        <p>
+            Understanding these styles helps us look beyond a monument's
+            beauty and notice the ideas, techniques and traditions
+            hidden within its walls.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ARCHITECTURAL STYLES ================= -->
+
+<section class="styles-section">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="small">
+                FOUR GREAT TRADITIONS
+            </div>
+
+            <h2>
+                A visual language<br>
+                of its own.
+            </h2>
+        </div>
+
+        <p>
+            Explore the architectural traditions that shaped some
+            of India's most recognisable monuments.
+        </p>
+
+    </div>
+
+
+    <div class="style-grid">
+
+
+        <!-- MUGHAL -->
+
+        <article class="style-card">
+
+            <div class="style-image">
+                <img src="{% static 'images/taj mahal.jpg' %}" alt="Mughal Architecture">
+            </div>
+
+            <div class="style-content">
+
+                <div class="style-number">
+                    01 / MUGHAL
+                </div>
+
+                <h3>
+                    Mughal Architecture
+                </h3>
+
+                <p>
+                    Known for monumental scale, grand domes,
+                    symmetry, gardens, intricate ornamentation
+                    and a distinctive blend of Indian and Persian influences.
+                </p>
+
+                <div class="examples">
+                    <span>Taj Mahal</span>
+                    <span>Red Fort</span>
+                    <span>Humayun's Tomb</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- RAJPUT -->
+
+        <article class="style-card">
+
+            <div class="style-image">
+                <img src="{% static 'images/hawa mahal.jpg' %}" alt="Rajput Architecture">
+            </div>
+
+            <div class="style-content">
+
+                <div class="style-number">
+                    02 / RAJPUT
+                </div>
+
+                <h3>
+                    Rajput Architecture
+                </h3>
+
+                <p>
+                    Recognised for majestic forts, palaces,
+                    courtyards, balconies, chhatris and richly
+                    decorated façades shaped by Rajasthan's royal traditions.
+                </p>
+
+                <div class="examples">
+                    <span>Hawa Mahal</span>
+                    <span>Amer Fort</span>
+                    <span>City Palace</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- INDO ISLAMIC -->
+
+        <article class="style-card">
+
+            <div class="style-image">
+                <img src="{% static 'images/qutub minar.jpg' %}" alt="Indo-Islamic Architecture">
+            </div>
+
+            <div class="style-content">
+
+                <div class="style-number">
+                    03 / INDO-ISLAMIC
+                </div>
+
+                <h3>
+                    Indo-Islamic Architecture
+                </h3>
+
+                <p>
+                    A rich architectural tradition combining Islamic
+                    design elements with local Indian craftsmanship,
+                    visible in arches, domes, minarets and geometric decoration.
+                </p>
+
+                <div class="examples">
+                    <span>Qutub Minar</span>
+                    <span>Bara Imambara</span>
+                    <span>Gol Gumbaz</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- COLONIAL -->
+
+        <article class="style-card">
+
+            <div class="style-image">
+                <img src="{% static 'images/gateway-of-india.jpg' %}" alt="Colonial Architecture">
+            </div>
+
+            <div class="style-content">
+
+                <div class="style-number">
+                    04 / COLONIAL
+                </div>
+
+                <h3>
+                    Colonial Architecture
+                </h3>
+
+                <p>
+                    Historic buildings influenced by European traditions,
+                    often combined with Indian materials, climate responses
+                    and local decorative elements.
+                </p>
+
+                <div class="examples">
+                    <span>Gateway of India</span>
+                    <span>Victoria Memorial</span>
+                    <span>CST Mumbai</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= ARCHITECTURAL ELEMENTS ================= -->
+
+<section class="elements-section">
+
+    <div class="elements-header">
+
+        <div class="small">
+            LOOK CLOSER
+        </div>
+
+        <h2>
+            The details are where
+            <span>the story lives.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="elements-grid">
+
+        <div class="element">
+
+            <div class="element-number">
+                01
+            </div>
+
+            <h3>
+                Domes
+            </h3>
+
+            <p>
+                From Mughal monuments to Islamic structures,
+                domes became powerful symbols of grandeur,
+                balance and architectural ambition.
+            </p>
+
+        </div>
+
+
+        <div class="element">
+
+            <div class="element-number">
+                02
+            </div>
+
+            <h3>
+                Arches
+            </h3>
+
+            <p>
+                Arches appear across India's historic architecture,
+                serving both structural purposes and creating
+                distinctive visual entrances.
+            </p>
+
+        </div>
+
+
+        <div class="element">
+
+            <div class="element-number">
+                03
+            </div>
+
+            <h3>
+                Jharokhas
+            </h3>
+
+            <p>
+                These projecting enclosed balconies became an iconic
+                feature of Rajput and Rajasthani architecture.
+            </p>
+
+        </div>
+
+
+        <div class="element">
+
+            <div class="element-number">
+                04
+            </div>
+
+            <h3>
+                Chhatris
+            </h3>
+
+            <p>
+                Small domed pavilions that became a distinctive
+                decorative element of many Rajput and Mughal structures.
+            </p>
+
+        </div>
+
+
+        <div class="element">
+
+            <div class="element-number">
+                05
+            </div>
+
+            <h3>
+                Courtyards
+            </h3>
+
+            <p>
+                Open courtyards created space, light and ventilation
+                while becoming an important part of palace and
+                residential architecture.
+            </p>
+
+        </div>
+
+
+        <div class="element">
+
+            <div class="element-number">
+                06
+            </div>
+
+            <h3>
+                Ornamentation
+            </h3>
+
+            <p>
+                Carved stone, geometric patterns, floral motifs
+                and decorative details give historic buildings
+                their individual character.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="timeline-section">
+
+    <div class="timeline-title">
+
+        <div class="small">
+            A JOURNEY THROUGH TIME
+        </div>
+
+        <h2>
+            Architecture changed.
+            The legacy stayed.
+        </h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <div class="year">
+                ANCIENT
+            </div>
+
+            <h3>
+                Foundations
+            </h3>
+
+            <p>
+                Early settlements, stupas, temples and stone craftsmanship.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="year">
+                MEDIEVAL
+            </div>
+
+            <h3>
+                New Influences
+            </h3>
+
+            <p>
+                Regional kingdoms developed distinctive architectural identities.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="year">
+                MUGHAL
+            </div>
+
+            <h3>
+                Monumental Grandeur
+            </h3>
+
+            <p>
+                Domes, gardens, symmetry and elaborate ornamentation flourished.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="year">
+                RAJPUT
+            </div>
+
+            <h3>
+                Forts & Palaces
+            </h3>
+
+            <p>
+                Fortified landscapes evolved alongside elaborate royal residences.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="year">
+                COLONIAL
+            </div>
+
+            <h3>
+                A New Vocabulary
+            </h3>
+
+            <p>
+                European influences met Indian materials, climates and traditions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Don't just see a monument.
+        <span>Read it.</span>
+    </h2>
+
+    <p>
+        Discover India's monuments and understand the architectural
+        ideas hidden behind the walls, domes and stone.
+    </p>
+
+    <a href="{% url 'view_monuments_user' %}" class="cta-button">
+        Explore Monuments →
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3>
+                Heritage.
+            </h3>
+
+            <p>
+                A digital travel guide dedicated to India's monuments,
+                architecture and cultural heritage.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <div class="footer-heading">
+                Explore
+            </div>
+
+            <p>
+                <a href="{% url 'index' %}">Home</a>
+            </p>
+
+            <p>
+                <a href="{% url 'view_monuments_user' %}">Monuments</a>
+            </p>
+
+            <p>
+                <a href="{% url 'architecture' %}">Architecture</a>
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <div class="footer-heading">
+                Account
+            </div>
+
+            <p>
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+            <p>
+                <a href="{% url 'signup' %}">Create Account</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2026 Monument & Architecture Travel Guide
+    </div>
+
+</footer>
+
+
+</body>
+</html>

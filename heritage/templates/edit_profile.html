@@ -1,0 +1,728 @@
+{% include 'user_navigation.html' %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    {% load static %}
+
+    <title>Edit Profile | Heritage.</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F4EFE6;
+            color: #29251F;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .profile-page {
+            padding: 35px 7% 45px;
+        }
+
+        .profile-heading {
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: #A9683F;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .profile-heading h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 44px;
+            font-weight: 400;
+            line-height: 1.05;
+        }
+
+        .profile-heading p {
+            margin-top: 10px;
+            color: #756D63;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 680px;
+        }
+
+
+        /* =========================
+           MAIN LAYOUT
+        ========================= */
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+            max-width: 1150px;
+        }
+
+
+        /* =========================
+           PROFILE CARD
+        ========================= */
+
+        .profile-card {
+            background: #24211D;
+            color: #FAF8F3;
+            padding: 28px 25px;
+            min-height: 390px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-picture {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #C89562;
+            display: block;
+        }
+
+        .avatar-fallback {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 3px solid #C89562;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #302C27;
+            color: #C89562;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 55px;
+        }
+
+        .profile-card h2 {
+            margin: 25px 0 7px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 400;
+        }
+
+        .profile-email {
+            color: #AFA79D;
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        .profile-line {
+            width: 45px;
+            height: 1px;
+            background: #C89562;
+            margin: 25px 0;
+        }
+
+        .profile-note {
+            color: #AFA79D;
+            font-size: 12px;
+            line-height: 1.7;
+            max-width: 230px;
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+            background: #FAF8F3;
+            border: 1px solid #DED7CC;
+            padding: 28px 25px;
+        }
+
+        .form-card h2 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        .form-intro {
+            margin: 9px 0 32px;
+            color: #756D63;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: #29251F;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid #D8D0C5;
+            background: #F4EFE6;
+            color: #29251F;
+            font-size: 13px;
+            outline: none;
+            transition: .25s;
+        }
+
+        .form-group input:focus {
+            border-color: #A9683F;
+            background: #FFFFFF;
+        }
+
+        .form-group input[readonly] {
+            color: #81786D;
+            background: #ECE7DE;
+            cursor: not-allowed;
+        }
+
+        input[type="file"] {
+            height: auto;
+            padding: 12px 14px;
+        }
+
+
+        /* =========================
+           GENDER
+        ========================= */
+
+        .gender-box {
+            min-height: 48px;
+            padding: 0 14px;
+            border: 1px solid #D8D0C5;
+            background: #F4EFE6;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .gender-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #514A42;
+            font-size: 13px;
+        }
+
+        .gender-option input {
+            accent-color: #A9683F;
+        }
+
+
+        /* =========================
+           PASSWORD AREA
+        ========================= */
+
+        .account-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #DED7CC;
+        }
+
+        .account-section h3 {
+            margin: 0 0 7px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 23px;
+            font-weight: 400;
+        }
+
+        .account-section p {
+            margin: 0 0 17px;
+            color: #756D63;
+            font-size: 12px;
+        }
+
+        .password-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 1px solid #A9683F;
+            color: #A9683F;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .25s;
+        }
+
+        .password-btn:hover {
+            background: #A9683F;
+            color: #FAF8F3;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button-row {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .update-btn {
+            border: none;
+            background: #29251F;
+            color: #FAF8F3;
+            padding: 15px 28px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .update-btn:hover {
+            background: #A9683F;
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border: 1px solid #B8B0A6;
+            color: #514A42;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .25s;
+        }
+
+        .cancel-btn:hover {
+            border-color: #29251F;
+            color: #29251F;
+        }
+
+
+        /* =========================
+           ALERTS
+        ========================= */
+
+        .error-box {
+            margin-bottom: 25px;
+            padding: 13px 15px;
+            background: #F3E2D9;
+            color: #8A4C2E;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                min-height: auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .profile-heading h1 {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .profile-page {
+                padding: 50px 6% 70px;
+            }
+
+            .profile-heading h1 {
+                font-size: 38px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            .update-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<section class="profile-page">
+
+    <!-- =========================
+         HEADING
+    ========================= -->
+
+    <div class="profile-heading">
+
+        <div class="eyebrow">
+            Your Heritage Account
+        </div>
+
+        <h1>
+            Edit your<br>
+            <em style="color:#A9683F;">profile.</em>
+        </h1>
+
+        <p>
+            Keep your personal details up to date so your Heritage
+            journey stays simple, personal and ready for your next visit.
+        </p>
+
+    </div>
+
+
+    <div class="profile-layout">
+
+
+        <!-- =========================
+             PROFILE SIDE
+        ========================= -->
+
+        <aside class="profile-card">
+
+            {% if data2.image %}
+                <img
+                    src="{{ data2.image.url }}"
+                    class="profile-picture"
+                    alt="Profile Picture"
+                >
+            {% else %}
+                <div class="avatar-fallback">
+                    {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                </div>
+            {% endif %}
+
+
+            <h2>
+                {{ request.user.first_name }}
+                {{ request.user.last_name }}
+            </h2>
+
+            <div class="profile-email">
+                {{ request.user.username }}
+            </div>
+
+            <div class="profile-line"></div>
+
+            <div class="profile-note">
+                Your profile details help us keep your visits
+                and bookings connected to your Heritage account.
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             EDIT FORM
+        ========================= -->
+
+        <form
+            class="form-card"
+            method="post"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            {% if error == "yes" %}
+                <div class="error-box">
+                    Something went wrong. Please check your details and try again.
+                </div>
+            {% endif %}
+
+
+            <h2>
+                Personal details
+            </h2>
+
+            <p class="form-intro">
+                Update the information associated with your account.
+            </p>
+
+
+            <div class="form-grid">
+
+
+                <!-- FIRST NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="fname"
+                        value="{{ request.user.first_name }}"
+                        placeholder="Enter first name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LAST NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="lname"
+                        value="{{ request.user.last_name }}"
+                        placeholder="Enter last name"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ request.user.username }}"
+                        readonly
+                    >
+
+                </div>
+
+
+                <!-- CONTACT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="contact"
+                        value="{{ data2.mobile }}"
+                        placeholder="Enter contact number"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DOB -->
+
+                <div class="form-group">
+
+                    <label>
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="text"
+                        name="dob"
+                        value="{{ data2.dob }}"
+                        placeholder="DD/MM/YYYY"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- GENDER -->
+
+                <div class="form-group">
+
+                    <label>
+                        Gender
+                    </label>
+
+                    <div class="gender-box">
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Male"
+                                {% if data2.gender == "Male" %}checked{% endif %}
+                            >
+
+                            Male
+
+                        </label>
+
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Female"
+                                {% if data2.gender == "Female" %}checked{% endif %}
+                            >
+
+                            Female
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Change Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 PASSWORD
+            ========================= -->
+
+            <div class="account-section">
+
+                <h3>
+                    Account security
+                </h3>
+
+                <p>
+                    Want to change your account password?
+                </p>
+
+                <a
+                    href="{% url 'change_password_user' %}"
+                    class="password-btn"
+                >
+                    Change Password
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 BUTTONS
+            ========================= -->
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="update-btn"
+                >
+                    Update Profile
+                </button>
+
+                <a
+                    href="{% url 'user_home' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+{% if error == "no" %}
+<script>
+    alert("Profile Updated Successfully");
+    window.location.href = "{% url 'user_home' %}";
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert("Something went wrong. Please try again.");
+</script>
+{% endif %}
+
+{% include 'footer.html' %}
+
+</body>
+</html>

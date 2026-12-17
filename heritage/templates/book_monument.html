@@ -1,0 +1,809 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plan Your Visit | Heritage.</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F4EFE6;
+            color: #29251F;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .booking-header {
+            background: #24211D;
+            color: #FAF8F3;
+            padding: 72px 7% 78px;
+        }
+
+        .eyebrow {
+            color: #C89562;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .booking-header h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(45px, 6vw, 74px);
+            font-weight: 400;
+            line-height: 1;
+            max-width: 900px;
+        }
+
+        .booking-header h1 em {
+            color: #C89562;
+            font-style: italic;
+        }
+
+        .booking-header p {
+            margin-top: 24px;
+            max-width: 610px;
+            color: #CFC8BE;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           BOOKING SECTION
+        ========================= */
+
+        .booking-section {
+            padding: 75px 7% 100px;
+        }
+
+        .booking-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 350px;
+            gap: 45px;
+            align-items: start;
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .booking-form {
+            background: #FAF8F3;
+            border: 1px solid #E1D9CE;
+            padding: 42px;
+        }
+
+        .form-heading {
+            padding-bottom: 28px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #E4DDD2;
+        }
+
+        .form-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 35px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #756C61;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           FORM GRID
+        ========================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px 22px;
+        }
+
+        .form-group {
+            min-width: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            color: #514A42;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #D8D0C5;
+            background: #FDFBF7;
+            color: #29251F;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            outline: none;
+            border-radius: 0;
+            transition: border-color 0.25s ease,
+                        background 0.25s ease;
+        }
+
+        .form-control:focus {
+            border-color: #A9683F;
+            background: #FFFFFF;
+        }
+
+        .form-control:read-only {
+            background: #EEE9E0;
+            color: #756C61;
+        }
+
+        textarea.form-control {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+
+        /* =========================
+           VISIT DETAILS
+        ========================= */
+
+        .visit-heading {
+            grid-column: 1 / -1;
+            margin-top: 5px;
+            padding-top: 28px;
+            border-top: 1px solid #E4DDD2;
+        }
+
+        .visit-heading span {
+            color: #A9683F;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           SUBMIT
+        ========================= */
+
+        .submit-area {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #E4DDD2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 17px;
+            background: #A9683F;
+            color: #FAF8F3;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            cursor: pointer;
+            transition: background 0.25s ease,
+                        transform 0.25s ease;
+        }
+
+        .submit-btn:hover {
+            background: #895333;
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           DESTINATION SUMMARY
+        ========================= */
+
+        .summary {
+            background: #24211D;
+            color: #FAF8F3;
+            padding: 35px;
+            position: sticky;
+            top: 25px;
+        }
+
+        .summary-label {
+            color: #C89562;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .summary h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 35px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .summary-location {
+            color: #AFA79D;
+            font-size: 13px;
+            line-height: 1.5;
+            padding-bottom: 28px;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: rgba(250, 248, 243, 0.14);
+            margin-bottom: 2px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(250, 248, 243, 0.12);
+            font-size: 13px;
+        }
+
+        .summary-row span:first-child {
+            color: #AFA79D;
+        }
+
+        .summary-row span:last-child {
+            color: #FAF8F3;
+            text-align: right;
+            font-weight: 500;
+        }
+
+
+        /* =========================
+           TOTAL
+        ========================= */
+
+        .total {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(200, 149, 98, 0.45);
+        }
+
+        .total-label {
+            display: block;
+            color: #AFA79D;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+        }
+
+        .total-price {
+            display: block;
+            margin-top: 6px;
+            color: #C89562;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 36px;
+            font-weight: 400;
+        }
+
+        .summary-note {
+            margin-top: 25px;
+            color: #81786D;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary {
+                position: static;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .booking-header {
+                padding: 55px 6% 60px;
+            }
+
+            .booking-section {
+                padding: 50px 6% 70px;
+            }
+
+            .booking-form {
+                padding: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .visit-heading {
+                grid-column: auto;
+            }
+
+            .summary {
+                padding: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+{% include 'user_navigation.html' %}
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<section class="booking-header">
+
+    <div class="eyebrow">
+        Plan your visit
+    </div>
+
+    <h1>
+        Your journey
+        <em>starts here.</em>
+    </h1>
+
+    <p>
+        Tell us a little about your visit. Add your details,
+        choose your dates and tickets, then send your booking request.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     BOOKING
+========================= -->
+
+<section class="booking-section">
+
+    <div class="booking-layout">
+
+
+        <!-- FORM -->
+
+        <form
+            class="booking-form"
+            onsubmit="return monument_price();"
+            name="signup"
+            method="post"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <div class="form-heading">
+
+                <h2 class="form-title">
+                    Booking details
+                </h2>
+
+                <p class="form-subtitle">
+                    Please provide the details required for your visit.
+                </p>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- PERSONAL DETAILS -->
+
+                <div class="form-group">
+
+                    <label>First Name</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="fname"
+                        value="{{ user.first_name }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Last Name</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="lname"
+                        value="{{ user.last_name }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                        value="{{ user.username }}"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Contact Number</label>
+
+                    <input
+                        type="tel"
+                        class="form-control"
+                        name="contact"
+                        value="{{ data2.mobile }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Alternate Number</label>
+
+                    <input
+                        type="tel"
+                        class="form-control"
+                        name="contact2"
+                        placeholder="Optional"
+                    >
+
+                </div>
+
+
+                <!-- VISIT DETAILS -->
+
+                <div class="visit-heading">
+
+                    <span>Visit details</span>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Visit Date</label>
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="booking_date"
+                        id="booking_date"
+                        min="{{ today }}"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>Number of Tickets</label>
+
+                    <select
+                        class="form-control"
+                        name="total_ticket"
+                        id="total_ticket"
+                        onchange="updateTotal()"
+                    >
+
+                        <option value="1">1 Ticket</option>
+                        <option value="2">2 Tickets</option>
+                        <option value="3">3 Tickets</option>
+                        <option value="4">4 Tickets</option>
+                        <option value="5">5 Tickets</option>
+                        <option value="6">6 Tickets</option>
+                        <option value="7">7 Tickets</option>
+                        <option value="8">8 Tickets</option>
+                        <option value="9">9 Tickets</option>
+                        <option value="10">10 Tickets</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Entry Fee / Person</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        readonly
+                        name="price"
+                        id="price"
+                        value="{{ data.t_price }}"
+                    >
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label>Full Address</label>
+
+                    <textarea
+                        class="form-control"
+                        name="address"
+                        placeholder="Enter your full address"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="submit-area">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Send Booking Request →
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- SUMMARY -->
+
+        <aside class="summary">
+
+            <div class="summary-label">
+                Your destination
+            </div>
+
+            <h2>
+                {{ data.p_name }}
+            </h2>
+
+            <div class="summary-location">
+                {{ data.p_city }}, {{ data.p_state }}
+            </div>
+
+
+            <div class="summary-divider"></div>
+
+
+            <div class="summary-row">
+
+                <span>Price / person</span>
+
+                <span>
+                    ₹{{ data.t_price }}
+                </span>
+
+            </div>
+
+
+
+            <div class="summary-row">
+
+                <span>Tickets</span>
+
+                <span id="summary-tickets">
+                    1 Ticket
+                </span>
+
+            </div>
+
+
+            <div class="total">
+
+                <span class="total-label">
+                    Estimated total
+                </span>
+
+                <strong
+                    class="total-price"
+                    id="total-price"
+                >
+                    ₹{{ data.t_price }}
+                </strong>
+
+            </div>
+
+
+            <p class="summary-note">
+                Final booking confirmation and travel arrangements
+                will be handled by the admin.
+            </p>
+
+        </aside>
+
+
+    </div>
+
+</section>
+
+
+<script>
+
+    function updateTotal() {
+
+        let tickets = parseInt(
+            document.getElementById("total_ticket").value
+        );
+
+        let price = parseInt(
+            document.getElementById("price").value
+        );
+
+        let total = price * tickets;
+
+        document.getElementById("total-price").innerText =
+            "₹" + total;
+
+        document.getElementById("summary-tickets").innerText =
+            tickets + (tickets === 1 ? " Ticket" : " Tickets");
+    }
+
+
+    function monument_price() {
+
+        const dateInput = document.getElementById("booking_date");
+        const selectedDate = dateInput.value;
+
+        // Get today's date in local format
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+
+        const currentDate = `${year}-${month}-${day}`;
+
+        if (!selectedDate) {
+            alert("Please select your visit date.");
+            return false;
+        }
+
+        if (selectedDate < currentDate) {
+            alert("Past dates are not allowed. Please select today or a future date.");
+            dateInput.value = "";
+            dateInput.focus();
+            return false;
+        }
+
+        updateTotal();
+        return true;
+    }
+
+
+    updateTotal();
+
+</script>
+
+
+{% if error == "no" %}
+
+<script>
+
+    alert("Booking Request has been sent.");
+
+    window.location =
+        "{% url 'view_monuments_user' %}";
+
+</script>
+
+{% endif %}
+
+
+{% if error == "non" %}
+
+<script>
+
+    alert("Booking request already exists for this date.");
+
+    window.location =
+        "{% url 'view_monuments_user' %}";
+
+</script>
+
+{% endif %}
+
+{% if error == "past" %}
+
+<script>
+    alert("Past dates are not allowed. Please select today or a future date.");
+</script>
+
+{% endif %}
+
+
+{% if error == "invalid" %}
+
+<script>
+    alert("Please enter a valid visit date.");
+</script>
+
+{% endif %}
+
+{% if error == "yes" %}
+
+<script>
+
+    alert("Something went wrong. Please try again.");
+
+</script>
+
+{% endif %}
+
+
+{% include 'footer.html' %}
+
+
+</body>
+
+</html>

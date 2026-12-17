@@ -1,0 +1,257 @@
+{% include 'admin_navigation.html' %}
+
+<style>
+body{
+    margin:0;
+    background:#F4EFE6;
+    color:#29251F;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* PAGE */
+
+.status-page{
+    min-height:calc(100vh - 76px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:45px 7%;
+}
+
+/* CARD */
+
+.status-card{
+    width:100%;
+    max-width:650px;
+    background:#FAF8F3;
+    border:1px solid #DED6CB;
+    border-radius:16px;
+    box-shadow:0 12px 35px rgba(36,33,29,.08);
+    overflow:hidden;
+}
+
+/* HEADER */
+
+.status-header{
+    background:#24211D;
+    color:#FAF8F3;
+    padding:30px 38px;
+}
+
+.status-label{
+    color:#C89562;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:9px;
+}
+
+.status-header h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:32px;
+    font-weight:400;
+}
+
+.status-header p{
+    margin:8px 0 0;
+    color:#C8C0B7;
+    font-size:13px;
+}
+
+/* FORM */
+
+.status-form{
+    padding:35px 38px 38px;
+}
+
+.form-group{
+    margin-bottom:23px;
+}
+
+.form-label{
+    display:block;
+    color:#3B352E;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:9px;
+}
+
+.form-control{
+    width:100%;
+    box-sizing:border-box;
+    padding:13px 14px;
+    border:1px solid #D8D0C5;
+    border-radius:7px;
+    background:#F4EFE6;
+    color:#29251F;
+    font-size:13px;
+    outline:none;
+}
+
+.form-control:focus{
+    border-color:#A9683F;
+    background:#FAF8F3;
+}
+
+select.form-control{
+    cursor:pointer;
+}
+
+/* BUTTON */
+
+.update-btn{
+    width:100%;
+    border:0;
+    background:#29251F;
+    color:#FAF8F3;
+    padding:14px;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.update-btn:hover{
+    background:#A9683F;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .status-page{
+        padding:30px 5%;
+    }
+
+    .status-header{
+        padding:25px;
+    }
+
+    .status-header h1{
+        font-size:27px;
+    }
+
+    .status-form{
+        padding:28px 25px 30px;
+    }
+}
+</style>
+
+
+<div class="status-page">
+
+    <div class="status-card">
+
+        <!-- HEADER -->
+
+        <div class="status-header">
+
+            <div class="status-label">
+                Booking Management
+            </div>
+
+            <h1>
+                Manage Booking Status
+            </h1>
+
+            <p>
+                Update the current status of this visitor booking.
+            </p>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form class="status-form" method="post">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Customer Name
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="uname"
+                    value="{{data.full_name}}"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Booking Status
+                </label>
+
+                <select
+                    class="form-control"
+                    name="rstatus"
+                    required
+                >
+
+                    <option value="Confirm">
+                        Confirm
+                    </option>
+
+                    <option value="Canceled">
+                        Cancel
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <input
+                type="submit"
+                value="Update Status"
+                class="update-btn"
+            >
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if error == "no" %}
+
+<script>
+
+    alert("Status Changed Successfully");
+
+    window.location = "{% url 'view_booking_admin' %}";
+
+</script>
+
+{% endif %}
+
+
+{% if error == "yes" %}
+
+<script>
+
+    alert("Something went wrong, Try Again");
+
+</script>
+
+{% endif %}
+
+
+{% include 'footer.html' %}

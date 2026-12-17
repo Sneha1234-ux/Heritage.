@@ -1,0 +1,759 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Heritage.</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F4EFE6;
+            color: #29251F;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+
+            padding: 28px 6%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            color: white;
+        }
+
+        .brand {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            color: white;
+        }
+
+        .brand-accent {
+            color: #C89562;
+        }
+
+        .brand-tagline {
+            display: block;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            color: #C89562;
+
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: #C89562;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            height: 470px;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15, 18, 18, 0.82),
+                    rgba(15, 18, 18, 0.42),
+                    rgba(15, 18, 18, 0.12)
+                ),
+                url("{% static 'images/b2.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: absolute;
+
+            left: 7%;
+            top: 50%;
+
+            transform: translateY(-35%);
+
+            max-width: 720px;
+
+            color: white;
+        }
+
+        .eyebrow {
+            color: #C89562;
+
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+
+            font-size: 65px;
+            font-weight: 400;
+            line-height: 1.05;
+
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #C89562;
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 590px;
+
+            font-size: 16px;
+            line-height: 1.8;
+
+            color: #F0ECE5;
+        }
+
+
+        /* ================= LOGIN SECTION ================= */
+
+        .login-section {
+            padding: 85px 7% 100px;
+        }
+
+        .login-wrapper {
+            max-width: 1050px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            background: #FAF8F3;
+
+            border: 1px solid #DED6CA;
+        }
+
+
+        /* ================= LEFT CONTENT ================= */
+
+        .login-image {
+            min-height: 560px;
+
+            background:
+                linear-gradient(
+                    rgba(20, 18, 15, 0.20),
+                    rgba(20, 18, 15, 0.20)
+                ),
+                url("{% static 'images/redfort.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        /* ================= FORM ================= */
+
+        .login-form {
+            padding: 70px 65px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+
+            color: #3B352E;
+        }
+
+        .login-form h2 {
+            font-family: Georgia, serif;
+
+            font-size: 42px;
+            font-weight: 400;
+
+            margin-bottom: 12px;
+
+            color: #29251F;
+        }
+
+        .login-intro {
+            color: #81776C;
+
+            font-size: 14px;
+            line-height: 1.7;
+
+            margin-bottom: 38px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            padding: 17px 16px;
+
+            border: 1px solid #D8CEC1;
+
+            background: #F4EFE6;
+
+            font-size: 14px;
+
+            color: #29251F;
+
+            outline: none;
+
+            transition: 0.25s;
+        }
+
+        .form-group input:focus {
+            border-color: #A9683F;
+            background: #FAF8F3;
+        }
+
+        .form-group input::placeholder {
+            color: #91877C;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .login-btn {
+            width: 100%;
+
+            padding: 17px;
+
+            border: none;
+
+            background: #29251F;
+            color: white;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+        .login-btn:hover {
+            background: #A9683F;
+        }
+
+
+        /* ================= BOTTOM LINK ================= */
+
+        .signup-text {
+            text-align: center;
+
+            margin-top: 25px;
+
+            font-size: 13px;
+
+            color: #81776C;
+        }
+
+        .signup-text a {
+            color: #A9683F;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #1B1916;
+
+            color: #B8B0A6;
+
+            padding: 70px 7% 30px;
+        }
+
+        .footer-main {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr 1fr;
+
+            gap: 80px;
+        }
+
+        .footer-brand h2 {
+            font-family: Georgia, serif;
+
+            color: #FAF8F3;
+
+            font-size: 34px;
+            font-weight: 400;
+
+            margin-bottom: 18px;
+        }
+
+        .footer-brand p {
+            max-width: 380px;
+
+            font-size: 13px;
+            line-height: 1.9;
+
+            color: #B8B0A6;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .footer-column h4 {
+            color: #FAF8F3;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: #B8B0A6;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.25s;
+        }
+
+        .footer-column a:hover {
+            color: #C89562;
+        }
+
+        .footer-bottom {
+            max-width: 1120px;
+
+            margin: 55px auto 0;
+
+            padding-top: 22px;
+
+            border-top: 1px solid rgba(255,255,255,0.10);
+
+            font-size: 11px;
+
+            color: #756D63;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .login-image {
+                min-height: 350px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 22px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: 420px;
+            }
+
+            .hero-content {
+                left: 8%;
+                right: 8%;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .login-section {
+                padding: 50px 5%;
+            }
+
+            .login-form {
+                padding: 45px 30px;
+            }
+
+            .login-form h2 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        Heritage<span class="brand-accent">.</span>
+
+        <span class="brand-tagline">
+            India’s living heritage
+        </span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'index' %}">
+            Home
+        </a>
+
+        <a href="{% url 'view_monuments_user' %}">
+            Explore
+        </a>
+
+        <a href="{% url 'architecture' %}">
+            Architecture
+        </a>
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Welcome back
+        </div>
+
+        <h1>
+            Continue your
+            <span>journey.</span>
+        </h1>
+
+        <p>
+            Sign in to explore India's monuments,
+            discover remarkable architecture, and
+            plan meaningful visits to places that
+            shaped our history.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LOGIN ================= -->
+
+<section class="login-section">
+
+    <div class="login-wrapper">
+
+
+        <!-- IMAGE -->
+
+        <div class="login-image">
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <div class="login-form">
+
+            <div class="form-label">
+                Your Heritage Journey
+            </div>
+
+            <h2>
+                Welcome back.
+            </h2>
+
+            <p class="login-intro">
+                Enter your details to continue
+                exploring India's living heritage.
+            </p>
+
+
+            <form action="" method="post">
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Email/Username
+                    </label>
+
+                    <input
+                        type="text"
+                        name="uname"
+                        placeholder="Enter your email or username"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="pswd"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <input
+                    type="submit"
+                    value="Login"
+                    class="login-btn"
+                >
+
+            </form>
+
+
+            <div class="signup-text">
+
+                Don't have an account?
+
+                <a href="{% url 'signup' %}">
+                    Create one
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LOGIN MESSAGES ================= -->
+
+{% if error == "no" %}
+
+<script>
+
+    alert("Admin Login Successfully");
+
+    window.location = "{% url 'admin_home' %}";
+
+</script>
+
+{% endif %}
+
+
+
+{% if error == "not" %}
+
+<script>
+
+    alert("User Login Successfully");
+
+    window.location = "{% url 'user_home' %}";
+
+</script>
+
+{% endif %}
+
+
+
+{% if error == "invalid" %}
+
+<script>
+
+    alert("Invalid username or password. Please try again.");
+</script>
+
+{% endif %}
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-main">
+
+
+        <div class="footer-brand">
+
+            <h2>
+                Heritage.
+            </h2>
+
+            <p>
+                A digital travel guide dedicated to India's
+                monuments, architecture and cultural heritage.
+            </p>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                Explore
+            </h4>
+
+            <a href="{% url 'view_monuments_user' %}">
+                Monuments
+            </a>
+
+            <a href="{% url 'architecture' %}">
+                Architecture
+            </a>
+
+            <a href="{% url 'index' %}#about">
+                About
+            </a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                Account
+            </h4>
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'contact_us' %}">
+                Contact
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        © 2026 Heritage. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

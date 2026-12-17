@@ -1,0 +1,884 @@
+{% include 'user_navigation.html' %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome | Heritage.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #F4EFE6;
+            color: #29251F;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .user-hero {
+            position: relative;
+            min-height: 700px;
+            margin: 18px;
+            overflow: hidden;
+
+            display: flex;
+            align-items: flex-end;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(20,18,15,.92) 0%,
+                    rgba(20,18,15,.48) 48%,
+                    rgba(20,18,15,.08) 100%
+                ),
+                url("{% static 'images/taj mahal.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .user-hero-content {
+            max-width: 900px;
+            padding: 75px;
+            color: #FAF8F3;
+        }
+
+        .eyebrow {
+            color: #C89562;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .user-hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(55px, 7vw, 94px);
+            line-height: .94;
+            font-weight: 400;
+            margin-bottom: 28px;
+        }
+
+        .user-hero h1 em {
+            color: #C89562;
+            font-style: italic;
+        }
+
+        .user-hero p {
+            max-width: 610px;
+            color: #eee8dd;
+            font-size: 16px;
+            line-height: 1.85;
+            margin-bottom: 34px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 15px 25px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: .25s ease;
+        }
+
+        .hero-btn.primary {
+            background: #A9683F;
+            color: white;
+        }
+
+        .hero-btn.primary:hover {
+            background: #895333;
+            transform: translateY(-2px);
+        }
+
+        .hero-btn.secondary {
+            border: 1px solid rgba(255,255,255,.6);
+            color: white;
+        }
+
+        .hero-btn.secondary:hover {
+            background: white;
+            color: #29251F;
+        }
+
+
+        /* =========================================
+           INTRO
+        ========================================= */
+
+        .intro {
+            max-width: 1400px;
+            margin: auto;
+            padding: 110px 7% 100px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .section-label {
+            color: #A9683F;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .intro h2 {
+            max-width: 600px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(40px, 4.5vw, 58px);
+            font-weight: 400;
+            line-height: 1.08;
+        }
+
+        .intro-text {
+            padding-top: 5px;
+        }
+
+        .intro-text p {
+            max-width: 620px;
+            color: #655F56;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .discover-link {
+            display: inline-block;
+            margin-top: 5px;
+            color: #A9683F;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .discover-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           FEATURED MONUMENTS
+        ========================================= */
+
+        .featured {
+            padding: 95px 7% 110px;
+            background: #24211D;
+            color: #FAF8F3;
+        }
+
+        .featured-inner {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .featured-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .featured .section-label {
+            color: #C89562;
+        }
+
+        .featured h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(40px, 5vw, 62px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .featured-head p {
+            max-width: 410px;
+            color: #AAA39A;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .monument-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .monument-card {
+            position: relative;
+            height: 440px;
+            overflow: hidden;
+            background: #1C1A17;
+        }
+
+        .monument-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .6s ease;
+        }
+
+        .monument-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .monument-overlay {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            padding: 27px;
+
+            background:
+                linear-gradient(
+                    transparent 28%,
+                    rgba(0,0,0,.88) 100%
+                );
+        }
+
+        .monument-location {
+            color: #D8A66B;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .monument-card h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 29px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .monument-card p {
+            color: rgba(255,255,255,.70);
+            font-size: 12px;
+            line-height: 1.6;
+            max-width: 330px;
+        }
+
+        .monument-link {
+            margin-top: 17px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .empty-card {
+            grid-column: 1 / -1;
+            padding: 70px;
+            text-align: center;
+            border: 1px solid #46413A;
+        }
+
+
+        /* =========================================
+           EXPERIENCE
+        ========================================= */
+
+        .experience {
+            padding: 110px 7%;
+            background: #F4EFE6;
+        }
+
+        .experience-inner {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .experience-heading {
+            max-width: 650px;
+            margin-bottom: 55px;
+        }
+
+        .experience-heading h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(40px, 5vw, 62px);
+            font-weight: 400;
+            line-height: 1.05;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid #D4C9B9;
+        }
+
+        .experience-item {
+            padding: 35px 30px 30px 0;
+            border-bottom: 1px solid #D4C9B9;
+        }
+
+        .experience-item + .experience-item {
+            padding-left: 30px;
+            border-left: 1px solid #D4C9B9;
+        }
+
+        .experience-number {
+            color: #A9683F;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .experience-item h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .experience-item p {
+            color: #756D63;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================
+           QUOTE
+        ========================================= */
+
+        .quote {
+            padding: 115px 7%;
+            text-align: center;
+            background: #FAF8F3;
+        }
+
+        .quote h2 {
+            max-width: 950px;
+            margin: auto;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(40px, 5vw, 68px);
+            line-height: 1.12;
+            font-weight: 400;
+        }
+
+        .quote h2 em {
+            color: #A9683F;
+            font-style: italic;
+        }
+
+
+        /* =========================================
+           CTA
+        ========================================= */
+
+        .home-cta {
+            min-height: 330px;
+            margin: 0 7% 100px;
+            padding: 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(30,27,23,.95),
+                    rgba(30,27,23,.65)
+                ),
+                url("{% static 'images/b4.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .home-cta .section-label {
+            color: #C89562;
+        }
+
+        .home-cta h2 {
+            max-width: 650px;
+            color: #FAF8F3;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(35px, 4vw, 54px);
+            line-height: 1.1;
+            font-weight: 400;
+        }
+
+        .cta-btn {
+            flex-shrink: 0;
+            padding: 16px 28px;
+            background: #A9683F;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: .25s ease;
+        }
+
+        .cta-btn:hover {
+            background: #895333;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .user-hero {
+                min-height: 600px;
+                margin: 10px;
+            }
+
+            .user-hero-content {
+                padding: 45px 35px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 75px 6%;
+            }
+
+            .featured {
+                padding: 75px 6%;
+            }
+
+            .featured-head {
+                display: block;
+            }
+
+            .featured-head p {
+                margin-top: 20px;
+            }
+
+            .monument-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .experience {
+                padding: 75px 6%;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item,
+            .experience-item + .experience-item {
+                padding: 30px 0;
+                border-left: none;
+            }
+
+            .home-cta {
+                margin: 0 5% 70px;
+                padding: 40px 30px;
+                display: block;
+            }
+
+            .cta-btn {
+                display: inline-block;
+                margin-top: 30px;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .user-hero {
+                min-height: 620px;
+            }
+
+            .user-hero-content {
+                padding: 35px 25px;
+            }
+
+            .user-hero h1 {
+                font-size: 50px;
+            }
+
+            .monument-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .monument-card {
+                height: 410px;
+            }
+
+            .quote {
+                padding: 80px 6%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="user-hero">
+
+    <div class="user-hero-content">
+
+        <div class="eyebrow">
+            Welcome to Heritage.
+        </div>
+
+        <h1>
+            Your journey<br>
+            through <em>history.</em>
+        </h1>
+
+        <p>
+            Discover India's remarkable monuments, explore
+            architectural traditions and uncover the stories
+            behind the places that shaped our heritage.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{% url 'view_monuments_user' %}"
+               class="hero-btn primary">
+                Explore Monuments →
+            </a>
+
+            <a href="{% url 'user_booking' %}"
+               class="hero-btn secondary">
+                My Bookings
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     INTRO
+========================================= -->
+
+<section class="intro">
+
+    <div>
+
+        <div class="section-label">
+            Your digital guide
+        </div>
+
+        <h2>
+            History isn't just<br>
+            something you read.
+        </h2>
+
+    </div>
+
+
+    <div class="intro-text">
+
+        <p>
+            It is something you see, walk through and experience.
+            Heritage brings India's monuments and architecture
+            together in one place so you can discover more than
+            just a destination.
+        </p>
+
+        <p>
+            Learn about the history of remarkable places,
+            understand their architecture and plan your next
+            visit with ease.
+        </p>
+
+        <a href="{% url 'view_monuments_user' %}"
+           class="discover-link">
+            Discover the collection →
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FEATURED MONUMENTS
+========================================= -->
+
+<section class="featured">
+
+    <div class="featured-inner">
+
+        <div class="featured-head">
+
+            <div>
+
+                <div class="section-label">
+                    Explore the extraordinary
+                </div>
+
+                <h2>
+                    Places worth<br>
+                    remembering.
+                </h2>
+
+            </div>
+
+            <p>
+                Explore India's architectural treasures,
+                discover their stories and find the next
+                destination worth adding to your journey.
+            </p>
+
+        </div>
+
+
+        <div class="monument-grid">
+
+            {% for item in data|slice:":6" %}
+
+            <article class="monument-card">
+
+                {% if item.image %}
+
+                    <img src="{{ item.image.url }}"
+                         alt="{{ item.p_name }}">
+
+                {% else %}
+
+                    <img src="{% static 'images/b2.jpg' %}"
+                         alt="Indian Heritage">
+
+                {% endif %}
+
+
+                <div class="monument-overlay">
+
+                    <div class="monument-location">
+                        {{ item.p_city }}, {{ item.p_state }}
+                    </div>
+
+                    <h3>
+                        {{ item.p_name }}
+                    </h3>
+
+                    <p>
+                        {{ item.history|truncatechars:100 }}
+                    </p>
+
+                    <a href="{% url 'more_detail' item.id %}"
+                       class="monument-link">
+                        Discover monument →
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-card">
+
+                <div class="section-label">
+                    Heritage awaits
+                </div>
+
+                <h3>
+                    No monuments available yet.
+                </h3>
+
+                <p style="margin-top:12px;color:#AAA39A;">
+                    Monuments added through the admin panel
+                    will appear here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     EXPERIENCE
+========================================= -->
+
+<section class="experience">
+
+    <div class="experience-inner">
+
+        <div class="experience-heading">
+
+            <div class="section-label">
+                Explore differently
+            </div>
+
+            <h2>
+                Everything you need<br>
+                before you visit.
+            </h2>
+
+        </div>
+
+
+        <div class="experience-grid">
+
+            <div class="experience-item">
+
+                <div class="experience-number">
+                    01
+                </div>
+
+                <h3>
+                    Discover
+                </h3>
+
+                <p>
+                    Browse remarkable monuments across India
+                    and find destinations worth exploring.
+                </p>
+
+            </div>
+
+
+            <div class="experience-item">
+
+                <div class="experience-number">
+                    02
+                </div>
+
+                <h3>
+                    Understand
+                </h3>
+
+                <p>
+                    Learn about the history, architecture and
+                    cultural significance behind every place.
+                </p>
+
+            </div>
+
+
+            <div class="experience-item">
+
+                <div class="experience-number">
+                    03
+                </div>
+
+                <h3>
+                    Plan
+                </h3>
+
+                <p>
+                    Choose your destination, select your visit
+                    details and send your booking request.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     QUOTE
+========================================= -->
+
+<section class="quote">
+
+    <div class="section-label">
+        India's living heritage
+    </div>
+
+    <h2>
+        Every monument has a story.
+        <em>Go discover yours.</em>
+    </h2>
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="home-cta">
+
+    <div>
+
+        <div class="section-label">
+            Start exploring
+        </div>
+
+        <h2>
+            Your next journey could begin with a monument.
+        </h2>
+
+    </div>
+
+
+    <a href="{% url 'view_monuments_user' %}"
+       class="cta-btn">
+        Explore All →
+    </a>
+
+</section>
+
+
+
+{% include 'footer.html' %}
+
+
+</body>
+</html>
